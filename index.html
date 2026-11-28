@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FileToolbox">
+<meta name="theme-color" content="#1d6b52">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>FileToolbox</title>
+<script src="lib/pdf-lib.min.js"></script>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1b1b19;--mut:#6b6b66;--ac:#1d6b52;--acx:#fff;--bd:#dcdcd5;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--tx:#efefea;--mut:#9a9a93;--ac:#4fc09a;--acx:#0b1f18;--bd:#35352f;--er:#f2b8b5;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:14px}
+.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+select,input[type=text],input[type=file]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
+input[type=range]{width:100%}
+.go{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:600}
+.go:disabled{opacity:.5}
+.res{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}
+.res div{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.res small{color:var(--mut);display:block}
+.res button{padding:8px 12px;border-radius:10px;border:1px solid var(--ac);background:none;color:var(--ac);font-size:14px}
+.err{color:var(--er);font-size:14px;margin:6px 0 0}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+section{display:none}section.on{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>FileToolbox</h1>
+<p class="sub">Tout se passe sur ton appareil : aucun fichier n’est envoyé.</p>
+<div class="tabs"><button class="on" data-t="img">Images</button><button data-t="pdf">PDF</button><button data-t="aud">Audio</button><button data-t="vid">Vidéo</button></div>
+
+<section id="img" class="on"><div class="card">
+<label>Photos / images</label><input type="file" id="iin" accept="image/*" multiple>
+<label>Format de sortie</label>
+<select id="ifmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
+<label>Qualité : <span id="qv">80</span> %</label><input type="range" id="iq" min="30" max="100" value="80">
+<label>Taille max (plus grand côté)</label>
+<select id="imax"><option value="0">Originale</option><option value="3000">3000 px</option><option value="2048" selected>2048 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select>
+<button class="go" id="igo">Compresser et nettoyer</button>
+<p class="note">EXIF, GPS, date et modèle d’appareil sont supprimés.</p>
+<div class="res-box"></div></div></section>
+
+<section id="pdf"><div class="card">
+<label>Fichiers PDF</label><input type="file" id="pin" accept="application/pdf" multiple>
+<label>Action</label>
+<select id="pact"><option value="clean">Nettoyer les métadonnées</option><option value="merge">Fusionner (dans l’ordre choisi)</option><option value="pages">Extraire des pages</option></select>
+<div id="prange" hidden><label>Pages (ex : 1-3,5)</label><input type="text" id="pr" placeholder="1-3,5"></div>
+<button class="go" id="pgo">Lancer</button>
+<p class="note">Titre, auteur, dates, outil de création et XMP sont supprimés.</p>
+<div class="res-box"></div></div></section>
+
+<section id="aud"><div class="card">
+<label>Fichiers audio (ou vidéo)</label><input type="file" id="ain" accept="audio/*,video/*" multiple>
+<label>Format de sortie</label>
+<select id="afmt"><option value="mp3">MP3</option><option value="m4a">M4A (AAC)</option><option value="wav">WAV (sans perte)</option></select>
+<label>Débit</label>
+<select id="abr"><option value="96k">96 kb/s (léger)</option><option value="128k" selected>128 kb/s</option><option value="192k">192 kb/s</option><option value="256k">256 kb/s</option></select>
+<button class="go" id="ago">Convertir et nettoyer</button>
+<div class="bar" hidden><i></i></div><p class="note st"></p>
+<div class="res-box"></div></div></section>
+
+<section id="vid"><div class="card">
+<label>Vidéos</label><input type="file" id="vin" accept="video/*" multiple>
+<label>Qualité</label>
+<select id="vq"><option value="28">Légère (petit fichier)</option><option value="24" selected>Équilibrée</option><option value="20">Haute</option></select>
+<label>Résolution max</label>
+<select id="vh"><option value="0">Originale</option><option value="1080">1080p</option><option value="720" selected>720p</option><option value="480">480p</option></select>
+<button class="go" id="vgo">Compresser et nettoyer</button>
+<div class="bar" hidden><i></i></div><p class="note st"></p>
+<p class="note">Sortie MP4 (H.264). Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé. Position GPS et métadonnées supprimées.</p>
+<div class="res-box"></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+' Mo':Math.max(1,Math.round(n/1e3))+' Ko';
+const base=n=>n.replace(/\.[^.]+$/,'');
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+});
+$('#iq').oninput=e=>$('#qv').textContent=e.target.value;
+$('#pact').onchange=e=>$('#prange').hidden=e.target.value!=='pages';
+
+async function out(name,blob){
+  const f=new File([blob],name,{type:blob.type});
+  if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+}
+const box=id=>$('#'+id+' .res-box');
+function reset(id){const b=box(id);b.textContent='';return b}
+function row(b,name,info,blob){
+  const r=document.createElement('div');r.className='res';
+  const d=document.createElement('div');d.textContent=name;
+  const s=document.createElement('small');s.textContent=info;d.appendChild(s);
+  const bt=document.createElement('button');bt.textContent=ios?'Enregistrer':'Télécharger';bt.onclick=()=>out(name,blob);
+  r.append(d,bt);b.appendChild(r);
+}
+function fail(b,name,msg){const p=document.createElement('p');p.className='err';p.textContent=name+' : '+msg;b.appendChild(p)}
+function prog(id,p,t){
+  const bar=$('#'+id+' .bar');bar.hidden=p==null;
+  if(p!=null)bar.firstElementChild.style.width=Math.round(Math.min(1,Math.max(0,p))*100)+'%';
+  $('#'+id+' .st').textContent=t||'';
+}
+
+/* ---------- Images ---------- */
+const extOf={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+$('#igo').onclick=async()=>{
+  const files=[...$('#iin').files];if(!files.length)return;
+  const b=reset('img'),btn=$('#igo');btn.disabled=true;
+  const want=$('#ifmt').value,q=$('#iq').value/100,mx=+$('#imax').value;
+  for(const f of files){
+    try{
+      const bmp=await createImageBitmap(f);
+      const k=mx?Math.min(1,mx/Math.max(bmp.width,bmp.height)):1;
+      const w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      const x=c.getContext('2d');
+      if(want==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}
+      x.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();
+      const blob=await new Promise(r=>c.toBlob(r,want,q));
+      if(!blob)throw new Error('encodage impossible');
+      const ext=extOf[blob.type]||'jpg';
+      const note=blob.type!==want?' · '+ext.toUpperCase()+' utilisé (format non supporté ici)':'';
+      row(b,base(f.name)+'_clean.'+ext,fmt(f.size)+' → '+fmt(blob.size)+' · '+w+'×'+h+note,blob);
+    }catch(e){fail(b,f.name,'lecture impossible')}
+  }
+  btn.disabled=false;
+};
+
+/* ---------- PDF ---------- */
+function scrub(d){
+  d.setTitle('');d.setAuthor('');d.setSubject('');d.setKeywords([]);d.setProducer('');d.setCreator('');
+  try{d.catalog.delete(PDFLib.PDFName.of('Metadata'))}catch(e){}
+  d.context.trailerInfo.Info=undefined;
+}
+function parseRange(s,n){
+  const o=[];
+  for(const p of s.split(',')){
+    const m=p.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!m)throw new Error('plage invalide');
+    const a=+m[1],z=m[2]?+m[2]:a;
+    if(a<1||z>n||a>z)throw new Error('pages hors limites (1-'+n+')');
+    for(let i=a;i<=z;i++)o.push(i-1);
+  }
+  return o;
+}
+const loadPdf=async f=>PDFLib.PDFDocument.load(await f.arrayBuffer(),{updateMetadata:false});
+$('#pgo').onclick=async()=>{
+  const files=[...$('#pin').files];if(!files.length)return;
+  const b=reset('pdf'),btn=$('#pgo');btn.disabled=true;
+  const act=$('#pact').value,pdfBlob=async d=>new Blob([await d.save()],{type:'application/pdf'});
+  try{
+    if(act==='merge'){
+      const o=await PDFLib.PDFDocument.create({updateMetadata:false});let tot=0;
+      for(const f of files){tot+=f.size;const s=await loadPdf(f);(await o.copyPages(s,s.getPageIndices())).forEach(p=>o.addPage(p))}
+      scrub(o);const bl=await pdfBlob(o);
+      row(b,'fusion_clean.pdf',files.length+' fichiers · '+fmt(tot)+' → '+fmt(bl.size),bl);
+    }else for(const f of files){
+      try{
+        const s=await loadPdf(f);let d=s,suf='_clean';
+        if(act==='pages'){
+          const idx=parseRange($('#pr').value,s.getPageCount());
+          d=await PDFLib.PDFDocument.create({updateMetadata:false});
+          (await d.copyPages(s,idx)).forEach(p=>d.addPage(p));suf='_pages';
+        }
+        scrub(d);const bl=await pdfBlob(d);
+        row(b,base(f.name)+suf+'.pdf',fmt(f.size)+' → '+fmt(bl.size)+' · '+d.getPageCount()+' p.',bl);
+      }catch(e){fail(b,f.name,e.message||'PDF illisible ou chiffré')}
+    }
+  }catch(e){fail(b,'Erreur',e.message||'PDF illisible ou chiffré')}
+  btn.disabled=false;
+};
+
+/* ---------- Audio / Vidéo (ffmpeg.wasm local) ---------- */
+let ff,onP=()=>{};
+async function getFF(id){
+  if(ff)return ff;
+  const {FFmpeg}=await import('./ffmpeg/index.js');
+  const f=new FFmpeg();
+  f.on('progress',({progress})=>onP(progress));
+  prog(id,0,'Chargement du moteur (une seule fois, ~32 Mo)…');
+  const parts=await Promise.all([0,1,2].map(i=>fetch('ffmpeg/core.wasm.part0'+i).then(r=>{if(!r.ok)throw new Error('fichiers du moteur manquants');return r.blob()})));
+  const wasmURL=URL.createObjectURL(new Blob(parts,{type:'application/wasm'}));
+  await f.load({coreURL:new URL('ffmpeg/ffmpeg-core.js',location.href).href,wasmURL});
+  return ff=f;
+}
+const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav',mp4:'video/mp4'};
+async function batch(id,inputId,btnId,mk){
+  const files=[...$(inputId).files];if(!files.length)return;
+  const b=reset(id),btn=$(btnId);btn.disabled=true;
+  let lock;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
+  try{
+    const f=await getFF(id);
+    for(let i=0;i<files.length;i++){
+      const file=files[i],{args,ext}=mk(),inN='in'+(file.name.match(/\.\w+$/)||[''])[0].toLowerCase(),outN='out.'+ext;
+      const label='Fichier '+(i+1)+'/'+files.length+' : '+file.name;
+      onP=p=>prog(id,p,label);prog(id,0,label);
+      try{
+        await f.writeFile(inN,new Uint8Array(await file.arrayBuffer()));
+        if(await f.exec(['-i',inN,...args,outN])!==0)throw new Error('conversion échouée');
+        const blob=new Blob([await f.readFile(outN)],{type:MIME[ext]});
+        row(b,base(file.name)+'_clean.'+ext,fmt(file.size)+' → '+fmt(blob.size),blob);
+      }catch(e){fail(b,file.name,e.message||'conversion impossible')}
+      finally{for(const n of [inN,outN])try{await f.deleteFile(n)}catch(e){}}
+    }
+  }catch(e){fail(b,'Erreur',e.message||'moteur indisponible')}
+  prog(id,null,'');btn.disabled=false;lock&&lock.release();
+}
+const CLEAN=['-map_metadata','-1','-map_chapters','-1','-fflags','+bitexact'];
+$('#ago').onclick=()=>batch('aud','#ain','#ago',()=>{
+  const e=$('#afmt').value,br=$('#abr').value;
+  const codec={mp3:['-c:a','libmp3lame','-b:a',br],m4a:['-c:a','aac','-b:a',br],wav:['-c:a','pcm_s16le']}[e];
+  return{ext:e,args:['-vn',...CLEAN,...codec]};
+});
+$('#vgo').onclick=()=>batch('vid','#vin','#vgo',()=>{
+  const h=+$('#vh').value;
+  const vf=h?'scale=-2:min('+h+'\\,ih)':'scale=trunc(iw/2)*2:trunc(ih/2)*2';
+  return{ext:'mp4',args:[...CLEAN,'-vf',vf,'-c:v','libx264','-preset','veryfast','-crf',$('#vq').value,'-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart']};
+});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
