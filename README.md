@@ -1,7 +1,7 @@
 # FileToolbox
 
 **Utilisable hors ligne après le premier chargement.  
-100% Gratuit, 0 serveur, 0 tiers, 0 traceur.**
+100% Gratuit, 0 envoi de fichiers, 0 traceur, 0 compte, 0 pub.**
 
 FileToolbox est une application web installable (PWA) permettant de convertir, compresser et nettoyer des fichiers directement dans le navigateur.
 
@@ -85,6 +85,11 @@ Téléchargement initial du moteur audio et vidéo (environ 32 Mo) nécessaire a
 - Wake Lock API — maintien de l'écran actif pendant certains traitements.
 
 ## Crédits et licences
+
+Libre d'utilisation, de modification et de partage, sauf pour fournir un produit ou service
+concurrent de FileToolbox ([PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0)).
+Pour tout autre cas, ouvre une issue pour me contacter.
+Les composants tiers (ffmpeg.wasm sous GPL, pdf-lib sous MIT) gardent leur propre licence.
 
 - [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) — `@ffmpeg/ffmpeg` 0.12.10 et `@ffmpeg/core` 0.12.6.
 - [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1 — licence MIT.
