@@ -1,7 +1,7 @@
 # FileToolbox
 
 **Utilisable hors ligne après le premier chargement.  
-100% Gratuit, 0 envoi de fichiers, 0 traceur, 0 compte, 0 pub.**
+100 % gratuit. 0 fichier collecté ou stocké. 0 compte. 0 traceur. 0 pub.**
 
 FileToolbox est une application web installable (PWA) permettant de convertir, compresser et nettoyer des fichiers directement dans le navigateur.
 
