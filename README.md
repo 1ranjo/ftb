@@ -1,8 +1,6 @@
 # FileToolbox
 
-### **Utilisable hors ligne après le premier chargement. Gratuit, sans serveur, sans tiers, sans traceur.**
-
-### **Convertis tes fichiers. Pas ta vie privée.**
+**Utilisable hors ligne après le premier chargement. 0 coûts, 0 serveur, 0 tiers, 0 traceur.**
 
 FileToolbox est une application web installable (PWA) qui permet de convertir, compresser et nettoyer tes fichiers directement sur ton appareil.
 
