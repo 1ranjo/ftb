@@ -15,9 +15,9 @@
 <script>(function(){try{var v=localStorage.getItem('ftb-theme');if(v)document.documentElement.dataset.theme=v}catch(e){}})()</script>
 <script src="lib/pdf-lib.min.js"></script>
 <style>
-:root{--bg:#f6f6f3;--card:#fff;--tx:#1b1b19;--mut:#6b6b66;--ac:#1d6b52;--acx:#fff;--soft:#e6f2ed;--bd:#dcdcd5;--er:#b3261e;--ring:rgba(29,107,82,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1f1d;--tx:#efefea;--mut:#9a9a93;--ac:#4fc09a;--acx:#0b1f18;--soft:#1a2b25;--bd:#35352f;--er:#f2b8b5;--ring:rgba(79,192,154,.5);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141413;--card:#1f1f1d;--tx:#efefea;--mut:#9a9a93;--ac:#4fc09a;--acx:#0b1f18;--soft:#1a2b25;--bd:#35352f;--er:#f2b8b5;--ring:rgba(79,192,154,.5);color-scheme:dark}
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1b1b19;--mut:#6b6b66;--ac:#1d6b52;--acx:#fff;--soft:#e6f2ed;--bd:#dcdcd5;--er:#b3261e;--ring:rgba(29,107,82,.45);--wbg:#fff4d6;--wtx:#6b4e00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1f1d;--tx:#efefea;--mut:#9a9a93;--ac:#4fc09a;--acx:#0b1f18;--soft:#1a2b25;--bd:#35352f;--er:#f2b8b5;--ring:rgba(79,192,154,.5);--wbg:#3a2f12;--wtx:#f2d98a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1f1f1d;--tx:#efefea;--mut:#9a9a93;--ac:#4fc09a;--acx:#0b1f18;--soft:#1a2b25;--bd:#35352f;--er:#f2b8b5;--ring:rgba(79,192,154,.5);--wbg:#3a2f12;--wtx:#f2d98a;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px}
@@ -34,7 +34,7 @@ h1{font-size:22px;margin:4px 0}
 .tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
 label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
-select,input[type=text]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
+select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
 input[type=range]{width:100%;accent-color:var(--ac)}
 .hint{font-size:13px;color:var(--tx);background:var(--soft);border-left:3px solid var(--ac);border-radius:4px 8px 8px 4px;padding:6px 10px;margin:6px 0 0;animation:fade .25s ease}
 .hint:empty{display:none}
@@ -90,6 +90,8 @@ section{display:none}section.on{display:block}
 [hidden]{display:none!important}
 .tools{display:flex;gap:8px;align-items:center}
 .seg{display:flex;border:1px solid var(--bd);border-radius:19px;overflow:hidden;background:var(--card)}
+.seg .lg{display:grid;place-items:center;padding:0 2px 0 10px;color:var(--mut)}
+.seg .lg .ic{width:18px;height:18px}
 .seg button{border:0;background:none;color:var(--mut);font-size:13px;padding:0 11px;height:36px;cursor:pointer;transition:background .2s,color .2s}
 .seg button.on{background:var(--ac);color:var(--acx);font-weight:700}
 .busy{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft)}
@@ -100,15 +102,50 @@ section{display:none}section.on{display:block}
 .spin{width:20px;height:20px;flex:none;border:3px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 .est.load .ring{animation:rot 1s linear infinite}
+
+details.adv{margin-top:14px;border:1px solid var(--bd);border-radius:12px;padding:0 12px}
+details.adv summary{cursor:pointer;padding:11px 0;font-size:14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:'+';color:var(--ac);font-size:20px;line-height:1;transition:transform .2s}
+details.adv[open] summary::after{transform:rotate(45deg)}
+details.adv>:last-child{margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 label{margin-top:0}
+.warn{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--wbg);color:var(--wtx);font-size:13px}
+.cx{margin-top:10px;padding:7px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;cursor:pointer;transition:border-color .15s,color .15s}
+.cx:hover{border-color:var(--er);color:var(--er)}
+.all{width:100%;margin:0 0 6px;padding:11px;border-radius:12px;border:1.5px solid var(--ac);background:none;color:var(--ac);font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .15s}
+.all:hover{background:var(--soft);transform:translateY(-1px)}
+.all .ic{width:18px;height:18px}
+.fl li{flex-wrap:wrap}
+.fl .inf .ic{width:18px;height:18px}
+.mi{flex-basis:100%;margin:4px 0 6px;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:13px;animation:fade .25s ease}
+.mi p{margin:0 0 6px;font-weight:600}
+.mi table{width:100%;border-collapse:collapse}.mi td{padding:2px 0;vertical-align:top;overflow-wrap:anywhere}
+.mi td:first-child{color:var(--mut);width:38%;padding-right:8px}
+.mi tr.sens td:last-child{color:var(--er);font-weight:600}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pc{position:relative;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--bg)}
+.pc .th{display:grid;place-items:center;height:130px;overflow:hidden;padding:4px;font-size:12px;color:var(--mut)}
+.pc canvas{max-width:100%;max-height:100%;transition:transform .2s}
+.pc .pn{position:absolute;top:4px;left:4px;font-size:11px;font-weight:700;background:var(--ac);color:var(--acx);border-radius:8px;padding:1px 7px}
+.pc .pb{display:flex;border-top:1px solid var(--bd)}
+.pc .pb button{flex:1;border:0;background:none;color:var(--tx);padding:7px 0;cursor:pointer;display:grid;place-items:center}
+.pc .pb button:hover{background:var(--soft)}
+.pc .pb .ic{width:16px;height:16px}
+#pad{display:block;width:100%;aspect-ratio:3/1;border:1px dashed var(--bd);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.res.col{flex-wrap:wrap}.res .btns{display:flex;gap:8px}
+.res .ghost{background:none;color:var(--ac);border:1px solid var(--ac);box-shadow:none;animation:none}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><h1>FileToolbox</h1><div class="tools"><div class="seg" id="lang"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div><button id="theme" type="button" aria-label="Mode nuit"></button></div></div>
-<p class="sub">100 % gratuit, 0 envoi de fichier, 0 traceur, 0 compte.</p>
+<div class="top"><h1>FileToolbox</h1><div class="tools"><div class="seg" id="lang"><span class="lg" aria-hidden="true"></span><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div><button id="theme" type="button" aria-label="Mode nuit"></button></div></div>
+<p class="sub">100 % gratuit. 0 fichier collecté ou stocké. 0 traceur. 0 compte.<br>À vie</p>
 <div class="tabs"></div>
 
-<section id="img" class="on" data-accept="image/*">
+<section id="img" class="on" data-accept="image/*,.heic,.heif">
 <label>Format de sortie</label>
 <select id="ifmt" data-hint>
 <option value="orig" data-h="Garde le format d’origine.">Format original</option>
@@ -124,21 +161,58 @@ section{display:none}section.on{display:block}
 <option value="2048" data-h="Net sur tout écran. Bon choix par défaut." selected>2048 px</option>
 <option value="1280" data-h="Correct pour écran et messagerie, détails fins perdus.">1280 px</option>
 <option value="800" data-h="Miniature / web. Détails fins perdus.">800 px</option></select><p class="hint"></p>
+<label>Taille cible par fichier (Mo)</label><input type="number" id="itg" min="0.05" step="any" inputmode="decimal" placeholder="ex : 2">
+<p class="note">Facultatif. Remplace le réglage de qualité.</p>
+<details class="adv"><summary>Rotation, recadrage, dimensions</summary>
+<label>Rotation</label>
+<select id="irot"><option value="0">Aucune</option><option value="90">90° vers la droite</option><option value="180">180°</option><option value="270">90° vers la gauche</option></select>
+<label>Recadrage centré</label>
+<select id="icrop"><option value="">Aucun</option><option value="1:1">1:1 (carré)</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option><option value="4:5">4:5</option><option value="9:16">9:16</option></select>
+<label>Dimensions exactes (px)</label>
+<div class="row2"><input type="number" id="iw" min="1" inputmode="numeric" placeholder="Largeur"><input type="number" id="ih" min="1" inputmode="numeric" placeholder="Hauteur"></div>
+<label>Mode</label>
+<select id="imode" data-hint>
+<option value="fit" data-h="Tient dans la zone, sans déformation.">Ajuster</option>
+<option value="fill" data-h="Remplit la taille exacte, le surplus est recadré au centre.">Remplir</option>
+<option value="stretch" data-h="Déforme l’image pour atteindre la taille exacte.">Étirer</option></select><p class="hint"></p>
+</details>
 </section>
 
 <section id="pdf" data-accept="application/pdf">
 <label>Action</label>
 <select id="pact" data-hint>
-<option value="single" data-h="Traite chaque PDF séparément.">Traiter chaque fichier</option>
-<option value="merge" data-h="Un seul PDF. Glisse les poignées pour changer l’ordre.">Fusionner</option>
-<option value="pages" data-h="Garde seulement les pages indiquées.">Extraire des pages</option></select><p class="hint"></p>
+<option value="single" data-b="Compresser / Nettoyer" data-h="Traite chaque PDF séparément.">Traiter chaque fichier</option>
+<option value="merge" data-b="Fusionner" data-h="Un seul PDF. Glisse les poignées pour changer l’ordre.">Fusionner</option>
+<option value="pages" data-b="Extraire" data-h="Garde seulement les pages indiquées.">Extraire des pages</option>
+<option value="edit" data-b="Appliquer" data-h="Un seul PDF : réorganise, pivote ou supprime des pages.">Gérer les pages</option>
+<option value="mark" data-b="Ajouter" data-h="Ajoute un filigrane et/ou des numéros de page.">Filigrane et numéros</option>
+<option value="sign" data-b="Signer" data-h="Dessine ta signature et place-la sur le PDF.">Signer</option></select><p class="hint"></p>
 <div id="prange" hidden><label>Pages (ex : 1-3,5)</label><input type="text" id="pr" placeholder="1-3,5"></div>
+<div id="pgbox" hidden></div>
+<div id="pmark" hidden>
+<label>Filigrane (texte)</label><input type="text" id="wtxt" placeholder="ex : CONFIDENTIEL">
+<div class="row2"><div><label>Orientation</label><select id="wor"><option value="diag">En diagonale</option><option value="h">Horizontal</option></select></div>
+<div><label>Couleur</label><select id="wcol"><option value="gray">Gris</option><option value="red">Rouge</option><option value="blue">Bleu</option></select></div></div>
+<label>Opacité</label><select id="wop"><option value="0.2">Discrète</option><option value="0.35" selected>Moyenne</option><option value="0.6">Forte</option></select>
+<label>Numéros de page</label><select id="pnum"><option value="">Aucun</option><option value="bc">En bas au centre</option><option value="br">En bas à droite</option><option value="bl">En bas à gauche</option></select>
+</div>
+<div id="psign" hidden>
+<label>Ta signature</label><canvas id="pad" width="600" height="200"></canvas>
+<button type="button" class="cx" id="padclr">Effacer</button>
+<div class="row2"><div><label>Page</label><select id="spg"><option value="last">Dernière</option><option value="first">Première</option><option value="all">Toutes</option><option value="n">Numéro…</option></select></div>
+<div id="spnw" hidden><label>N° de page</label><input type="number" id="spn" min="1" inputmode="numeric" placeholder="1"></div></div>
+<div class="row2"><div><label>Position</label><select id="spos"><option value="br">Bas à droite</option><option value="bl">Bas à gauche</option><option value="bc">Bas au centre</option><option value="c">Au centre</option></select></div>
+<div><label>Taille</label><select id="ssz"><option value="0.18">Petite</option><option value="0.28" selected>Moyenne</option><option value="0.4">Grande</option></select></div></div>
+<p class="note">Signature dessinée : elle n’a pas la valeur d’une signature électronique certifiée.</p>
+</div>
 <label>Compression des images</label>
 <select id="pcomp" data-hint>
 <option value="0" data-h="Aucune recompression.">Aucune</option>
 <option value="1" data-h="Qualité 80 %, 2000 px max. Perte quasi invisible." selected>Légère</option>
 <option value="2" data-h="Qualité 65 %, 1600 px max. Bon pour lire à l’écran.">Moyenne</option>
 <option value="3" data-h="Qualité 50 %, 1200 px max. Le plus petit, images dégradées.">Forte</option></select><p class="hint"></p>
+<label>Taille cible par fichier (Mo)</label><input type="number" id="ptg" min="0.05" step="any" inputmode="decimal" placeholder="ex : 5">
+<p class="note">Facultatif. Remplace le niveau de compression.</p>
 <p class="note">Seules les images JPEG intégrées sont recompressées (photos, scans). Le texte et les vecteurs ne changent pas : un PDF sans image ne rétrécira pas.</p>
 </section>
 
@@ -161,6 +235,12 @@ section{display:none}section.on{display:block}
 <option value="128k" data-h="Musique correcte pour un usage courant." selected>128 kb/s</option>
 <option value="192k" data-h="Bonne qualité, difficile à distinguer de l’original.">192 kb/s</option>
 <option value="256k" data-h="Très haute qualité, fichier plus lourd.">256 kb/s</option></select><p class="hint"></p>
+<label>Taille cible par fichier (Mo)</label><input type="number" id="atg" min="0.05" step="any" inputmode="decimal" placeholder="ex : 5">
+<p class="note">Facultatif. Remplace le réglage de débit.</p>
+<details class="adv"><summary>Couper (début et fin)</summary>
+<div class="row2"><div><label>Début</label><input type="text" id="ass" inputmode="decimal" placeholder="0:00"></div><div><label>Fin</label><input type="text" id="ato" inputmode="decimal" placeholder="fin"></div></div>
+<p class="note">Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.</p>
+</details>
 </section>
 
 <section id="vid" data-accept="video/*">
@@ -186,13 +266,29 @@ section{display:none}section.on{display:block}
 <option value="1080" data-h="Full HD : détails nets, même sur grand écran.">1080p</option>
 <option value="720" data-h="HD : très bon sur téléphone et PC, environ 2× plus léger que le 1080p." selected>720p</option>
 <option value="480" data-h="Définition réduite : correct sur téléphone, texte et détails flous.">480p</option></select><p class="hint"></p>
+<label>Taille cible par fichier (Mo)</label><input type="number" id="vtg" min="0.1" step="any" inputmode="decimal" placeholder="ex : 25">
+<p class="note">Facultatif. Remplace la qualité (la résolution baisse si besoin).</p>
+<details class="adv"><summary>Couper (début et fin)</summary>
+<div class="row2"><div><label>Début</label><input type="text" id="vss" inputmode="decimal" placeholder="0:00"></div><div><label>Fin</label><input type="text" id="vto" inputmode="decimal" placeholder="fin"></div></div>
+<p class="note">Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.</p>
+</details>
 <p class="note">Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé.</p>
+</section>
+
+<section id="ocr" data-accept="image/*,.heic,.heif,application/pdf" data-nometa data-noest data-btn="Extraire le texte">
+<label>Langue du texte</label>
+<select id="olang"><option value="fra+eng">Français + Anglais</option><option value="fra">Français</option><option value="eng">Anglais</option></select>
+<label>Sortie</label>
+<select id="oout" data-hint>
+<option value="txt" data-h="Texte brut à copier ou enregistrer.">Texte (.txt)</option>
+<option value="pdf" data-h="Le scan garde son apparence, le texte devient sélectionnable et cherchable.">PDF recherchable</option></select><p class="hint"></p>
+<p class="note">Photo nette, bien éclairée et droite : meilleur résultat.</p>
 </section>
 </main>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 let L=(()=>{try{const v=localStorage.getItem('ftb-lang');if(v)return v}catch(e){}return /^fr/i.test(navigator.language||'')?'fr':'en'})();
-const EN={"100 % gratuit, 0 envoi de fichier, 0 traceur, 0 compte.": "100% free, 0 files uploaded, 0 trackers, 0 accounts.", "Vidéo": "Video", "Format de sortie": "Output format", "Format original": "Original format", "Garde le format d’origine.": "Keeps the original format.", "Idéal pour les photos. Pas de transparence.": "Ideal for photos. No transparency.", "Environ 25 % plus léger que le JPEG.": "About 25% lighter than JPEG.", "Sans perte. La qualité n’a aucun effet, seule la taille max réduit le poids.": "Lossless. Quality has no effect; only the max size reduces the weight.", "Qualité :": "Quality:", "Taille max (plus grand côté)": "Max size (longest side)", "Originale": "Original", "Garde la définition d’origine.": "Keeps the original resolution.", "Très net, même imprimé en grand.": "Very sharp, even printed large.", "Net sur tout écran. Bon choix par défaut.": "Sharp on any screen. Good default.", "Correct pour écran et messagerie, détails fins perdus.": "Fine for screens and messaging; fine detail is lost.", "Miniature / web. Détails fins perdus.": "Thumbnail / web. Fine detail is lost.", "Forte compression : artefacts visibles.": "Heavy compression: visible artifacts.", "Bon compromis taille / qualité.": "Good size / quality balance.", "Quasi sans perte, fichier plus lourd.": "Nearly lossless, larger file.", "Traiter chaque fichier": "Process each file", "Fusionner": "Merge", "Extraire des pages": "Extract pages", "Traite chaque PDF séparément.": "Processes each PDF separately.", "Un seul PDF. Glisse les poignées pour changer l’ordre.": "A single PDF. Drag the handles to change the order.", "Garde seulement les pages indiquées.": "Keeps only the pages you list.", "Pages (ex : 1-3,5)": "Pages (e.g. 1-3,5)", "Compression des images": "Image compression", "Aucune": "None", "Légère": "Light", "Moyenne": "Medium", "Forte": "Strong", "Aucune recompression.": "No recompression.", "Qualité 80 %, 2000 px max. Perte quasi invisible.": "Quality 80%, 2000 px max. Loss almost invisible.", "Qualité 65 %, 1600 px max. Bon pour lire à l’écran.": "Quality 65%, 1600 px max. Good for on-screen reading.", "Qualité 50 %, 1200 px max. Le plus petit, images dégradées.": "Quality 50%, 1200 px max. Smallest file, visibly degraded images.", "Seules les images JPEG intégrées sont recompressées (photos, scans). Le texte et les vecteurs ne changent pas : un PDF sans image ne rétrécira pas.": "Only embedded JPEG images are recompressed (photos, scans). Text and vectors do not change: a PDF without images will not shrink.", "Débit": "Bitrate", "Compatible avec tout.": "Works everywhere.", "Un peu meilleur que le MP3, natif sur iPhone.": "Slightly better than MP3, native on iPhone.", "AAC brut, préfère M4A.": "Raw AAC; prefer M4A.", "Libre, bon rendu. Peu lu sur iPhone.": "Open format, good sound. Rarely played on iPhone.", "Très efficace pour la voix. Peu lu sur iPhone.": "Very efficient for voice. Rarely played on iPhone.", "Sans perte, environ 40 % plus léger que le WAV.": "Lossless, about 40% smaller than WAV.", "Sans perte, très volumineux.": "Lossless, very large.", "Sans perte, format Apple et pro.": "Lossless, Apple and pro format.", "Débit original": "Original bitrate", "Garde le débit estimé du fichier.": "Keeps the estimated bitrate of the file.", "Petit fichier. Suffisant pour voix et podcasts, musique un peu terne.": "Small file. Enough for voice and podcasts; music sounds a bit dull.", "Musique correcte pour un usage courant.": "Decent music for everyday use.", "Bonne qualité, difficile à distinguer de l’original.": "Good quality, hard to tell from the original.", "Très haute qualité, fichier plus lourd.": "Very high quality, larger file.", "Lisible partout. Meilleur choix par défaut.": "Plays everywhere. Best default.", "MP4 (H.265, plus léger)": "MP4 (H.265, lighter)", "Environ 30 % plus léger, mais très lent à calculer.": "About 30% lighter, but very slow to process.", "Format Apple (iMovie, Final Cut).": "Apple format (iMovie, Final Cut).", "Conteneur souple pour archiver. Peu lu sur iPhone.": "Flexible container for archiving. Rarely played on iPhone.", "Pour le web. Calcul lent.": "For the web. Slow to process.", "Format ancien, fichier plus lourd.": "Legacy format, larger file.", "GIF animé": "Animated GIF", "Animé, sans son, très lourd. La qualité est ignorée.": "Animated, no sound, very heavy. Quality is ignored.", "Qualité": "Quality", "Originale (sans recompression)": "Original (no recompression)", "Aucune recompression : même qualité, même poids.": "No recompression: same quality, same size.", "Poids minimal. Flou visible sur les détails fins et les mouvements rapides. Pour envoyer par message. Traitement le plus rapide.": "Smallest size. Blur on fine detail and fast motion. For sending by message. Fastest processing.", "Équilibrée": "Balanced", "Bon compromis : différence à peine visible sur un écran de téléphone. Traitement moyen.": "Good balance: barely visible difference on a phone screen. Medium processing time.", "Haute": "High", "Quasi indiscernable de l’original, gain de poids plus modeste. Traitement plus long.": "Almost indistinguishable from the original, smaller savings. Longer processing.", "Résolution max": "Max resolution", "Garde la définition d’origine (poids le plus élevé).": "Keeps the original resolution (heaviest).", "Full HD : détails nets, même sur grand écran.": "Full HD: sharp detail, even on large screens.", "HD : très bon sur téléphone et PC, environ 2× plus léger que le 1080p.": "HD: very good on phone and PC, about 2× lighter than 1080p.", "Définition réduite : correct sur téléphone, texte et détails flous.": "Reduced definition: fine on a phone, text and fine detail look soft.", "Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé.": "Processing is slow on a phone: keep the app open and the screen on.", "Glisse tes fichiers ici": "Drop your files here", "ou": "or", "Parcourir": "Browse", "Supprimer les métadonnées": "Remove metadata", "GPS, date, appareil, logiciel…": "GPS, date, device, software…", "Compresser / Nettoyer": "Compress / Clean", "Aide": "Help", "Retirer": "Remove", "Déplacer": "Move", "Mode nuit": "Night mode", "Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.": "Original format: JPEG, PNG, WebP and GIF are kept. HEIC, BMP and AVIF come out as JPEG.", "GIF : animation conservée, la qualité règle le nombre de couleurs.": "GIF: animation is kept; quality sets the number of colors.", "Un GIF converti en JPEG, PNG ou WebP perd son animation.": "A GIF converted to JPEG, PNG or WebP loses its animation.", "Garder les métadonnées : JPEG vers JPEG seulement.": "Keeping metadata: JPEG to JPEG only.", "Certains iPhone refusent le WebP.": "Some iPhones refuse WebP.", "Le poids sous le bouton est une estimation fiable.": "The size under the button is a reliable estimate.", "Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.": "Only embedded JPEG images are recompressed. Text and vectors are unchanged.", "Un PDF sans image ne rétrécit pas.": "A PDF without images will not shrink.", "Fusion : glisse les fichiers pour changer l’ordre.": "Merge: drag files to change the order.", "PDF protégés par mot de passe : non pris en charge.": "Password-protected PDFs are not supported.", "Le poids sous le bouton est calculé en simulant le traitement.": "The size under the button is computed by simulating the processing.", "Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.": "Original format: MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. A video or a rare format becomes an MP3.", "Format et débit originaux : copie sans recompression, rapide et sans perte.": "Original format and bitrate: copied without recompression, fast and lossless.", "FLAC, WAV, AIFF : sans perte, débit ignoré.": "FLAC, WAV, AIFF: lossless, bitrate ignored.", "OGG et OPUS : peu lus par défaut sur iPhone.": "OGG and OPUS: not played by default on iPhone.", "Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.": "First launch: a 32 MB engine is loaded, then it works offline.", "Le poids sous le bouton est fiable (durée × débit).": "The size under the button is reliable (duration × bitrate).", "Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.": "Original format: MP4, MOV, M4V, MKV, WebM are kept. AVI, WMV, FLV come out as MP4.", "Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.": "Original quality and resolution: copied without recompression if the output format is compatible. Otherwise recompressed in high quality.", "H.265 : environ 30 % plus léger, très lent. À faire sur PC.": "H.265: about 30% lighter, very slow. Best done on a PC.", "WebM (VP8) : calcul lent.": "WebM (VP8): slow to process.", "GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.": "GIF: 12 frames/s, no sound, very heavy. A few seconds at 480p.", "Fichiers de plus de 500 Mo : risque de plantage sur iPhone.": "Files over 500 MB: risk of crashing on iPhone.", "Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.": "The size under the button is approximate (±40%), less reliable for H.265, WebM, AVI and GIF.", "plus léger": "lighter", "plus lourd": "heavier", "restantes": "left", "Génération en cours…": "Processing…", "Cela peut prendre plusieurs minutes.": "This may take several minutes.", "Chargement du moteur (32 Mo)…": "Loading the engine (32 MB)…", "Une seule fois, puis disponible hors-ligne.": "One time only, then available offline.", "Fichier": "File", "Estimation…": "Estimating…", "Aucun changement avec ces options": "No change with these options", "Estimation indisponible": "Estimate unavailable", "estimation": "estimate", "Enregistrer": "Save", "Télécharger": "Download", "fusion": "merged", "pages hors limites": "pages out of range", "utilisé (format demandé non supporté ici)": "used (requested format not supported here)", "animation perdue (première image seulement)": "animation lost (first frame only)", "métadonnées conservées uniquement pour JPEG → JPEG (supprimées ici)": "metadata is only kept for JPEG → JPEG (removed here)", "lecture impossible": "cannot read file", "conversion GIF échouée": "GIF conversion failed", "encodage impossible": "encoding failed", "plage de pages invalide": "invalid page range", "Rien à faire": "Nothing to do", "active le nettoyage ou une compression": "enable cleaning or compression", "Erreur": "Error", "PDF illisible ou chiffré": "unreadable or encrypted PDF", "fichiers du moteur manquants": "engine files missing", "aucun changement demandé": "no change requested", "conversion échouée": "conversion failed", "conversion impossible": "conversion not possible"};
+const EN={"100 % gratuit. 0 fichier collecté ou stocké. 0 traceur. 0 compte.": "100% free. 0 files collected or stored. 0 trackers. 0 accounts.", "À vie": "Forever", "Vidéo": "Video", "Format de sortie": "Output format", "Format original": "Original format", "Garde le format d’origine.": "Keeps the original format.", "Idéal pour les photos. Pas de transparence.": "Ideal for photos. No transparency.", "Environ 25 % plus léger que le JPEG.": "About 25% lighter than JPEG.", "Sans perte. La qualité n’a aucun effet, seule la taille max réduit le poids.": "Lossless. Quality has no effect; only the max size reduces the weight.", "Qualité :": "Quality:", "Taille max (plus grand côté)": "Max size (longest side)", "Originale": "Original", "Garde la définition d’origine.": "Keeps the original resolution.", "Très net, même imprimé en grand.": "Very sharp, even printed large.", "Net sur tout écran. Bon choix par défaut.": "Sharp on any screen. Good default.", "Correct pour écran et messagerie, détails fins perdus.": "Fine for screens and messaging; fine detail is lost.", "Miniature / web. Détails fins perdus.": "Thumbnail / web. Fine detail is lost.", "Forte compression : artefacts visibles.": "Heavy compression: visible artifacts.", "Bon compromis taille / qualité.": "Good size / quality balance.", "Quasi sans perte, fichier plus lourd.": "Nearly lossless, larger file.", "Traiter chaque fichier": "Process each file", "Fusionner": "Merge", "Extraire des pages": "Extract pages", "Traite chaque PDF séparément.": "Processes each PDF separately.", "Un seul PDF. Glisse les poignées pour changer l’ordre.": "A single PDF. Drag the handles to change the order.", "Garde seulement les pages indiquées.": "Keeps only the pages you list.", "Pages (ex : 1-3,5)": "Pages (e.g. 1-3,5)", "Compression des images": "Image compression", "Aucune": "None", "Légère": "Light", "Moyenne": "Medium", "Forte": "Strong", "Aucune recompression.": "No recompression.", "Qualité 80 %, 2000 px max. Perte quasi invisible.": "Quality 80%, 2000 px max. Loss almost invisible.", "Qualité 65 %, 1600 px max. Bon pour lire à l’écran.": "Quality 65%, 1600 px max. Good for on-screen reading.", "Qualité 50 %, 1200 px max. Le plus petit, images dégradées.": "Quality 50%, 1200 px max. Smallest file, visibly degraded images.", "Seules les images JPEG intégrées sont recompressées (photos, scans). Le texte et les vecteurs ne changent pas : un PDF sans image ne rétrécira pas.": "Only embedded JPEG images are recompressed (photos, scans). Text and vectors do not change: a PDF without images will not shrink.", "Débit": "Bitrate", "Compatible avec tout.": "Works everywhere.", "Un peu meilleur que le MP3, natif sur iPhone.": "Slightly better than MP3, native on iPhone.", "AAC brut, préfère M4A.": "Raw AAC; prefer M4A.", "Libre, bon rendu. Peu lu sur iPhone.": "Open format, good sound. Rarely played on iPhone.", "Très efficace pour la voix. Peu lu sur iPhone.": "Very efficient for voice. Rarely played on iPhone.", "Sans perte, environ 40 % plus léger que le WAV.": "Lossless, about 40% smaller than WAV.", "Sans perte, très volumineux.": "Lossless, very large.", "Sans perte, format Apple et pro.": "Lossless, Apple and pro format.", "Débit original": "Original bitrate", "Garde le débit estimé du fichier.": "Keeps the estimated bitrate of the file.", "Petit fichier. Suffisant pour voix et podcasts, musique un peu terne.": "Small file. Enough for voice and podcasts; music sounds a bit dull.", "Musique correcte pour un usage courant.": "Decent music for everyday use.", "Bonne qualité, difficile à distinguer de l’original.": "Good quality, hard to tell from the original.", "Très haute qualité, fichier plus lourd.": "Very high quality, larger file.", "Lisible partout. Meilleur choix par défaut.": "Plays everywhere. Best default.", "MP4 (H.265, plus léger)": "MP4 (H.265, lighter)", "Environ 30 % plus léger, mais très lent à calculer.": "About 30% lighter, but very slow to process.", "Format Apple (iMovie, Final Cut).": "Apple format (iMovie, Final Cut).", "Conteneur souple pour archiver. Peu lu sur iPhone.": "Flexible container for archiving. Rarely played on iPhone.", "Pour le web. Calcul lent.": "For the web. Slow to process.", "Format ancien, fichier plus lourd.": "Legacy format, larger file.", "GIF animé": "Animated GIF", "Animé, sans son, très lourd. La qualité est ignorée.": "Animated, no sound, very heavy. Quality is ignored.", "Qualité": "Quality", "Originale (sans recompression)": "Original (no recompression)", "Aucune recompression : même qualité, même poids.": "No recompression: same quality, same size.", "Poids minimal. Flou visible sur les détails fins et les mouvements rapides. Pour envoyer par message. Traitement le plus rapide.": "Smallest size. Blur on fine detail and fast motion. For sending by message. Fastest processing.", "Équilibrée": "Balanced", "Bon compromis : différence à peine visible sur un écran de téléphone. Traitement moyen.": "Good balance: barely visible difference on a phone screen. Medium processing time.", "Haute": "High", "Quasi indiscernable de l’original, gain de poids plus modeste. Traitement plus long.": "Almost indistinguishable from the original, smaller savings. Longer processing.", "Résolution max": "Max resolution", "Garde la définition d’origine (poids le plus élevé).": "Keeps the original resolution (heaviest).", "Full HD : détails nets, même sur grand écran.": "Full HD: sharp detail, even on large screens.", "HD : très bon sur téléphone et PC, environ 2× plus léger que le 1080p.": "HD: very good on phone and PC, about 2× lighter than 1080p.", "Définition réduite : correct sur téléphone, texte et détails flous.": "Reduced definition: fine on a phone, text and fine detail look soft.", "Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé.": "Processing is slow on a phone: keep the app open and the screen on.", "Glisse tes fichiers ici": "Drop your files here", "ou": "or", "Parcourir": "Browse", "Supprimer les métadonnées": "Remove metadata", "GPS, date, appareil, logiciel…": "GPS, date, device, software…", "Compresser / Nettoyer": "Compress / Clean", "Aide": "Help", "Retirer": "Remove", "Déplacer": "Move", "Mode nuit": "Night mode", "Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.": "Original format: JPEG, PNG, WebP and GIF are kept. HEIC, BMP and AVIF come out as JPEG.", "GIF : animation conservée, la qualité règle le nombre de couleurs.": "GIF: animation is kept; quality sets the number of colors.", "Un GIF converti en JPEG, PNG ou WebP perd son animation.": "A GIF converted to JPEG, PNG or WebP loses its animation.", "Garder les métadonnées : JPEG vers JPEG seulement.": "Keeping metadata: JPEG to JPEG only.", "Certains iPhone refusent le WebP.": "Some iPhones refuse WebP.", "Le poids sous le bouton est une estimation fiable.": "The size under the button is a reliable estimate.", "Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.": "Only embedded JPEG images are recompressed. Text and vectors are unchanged.", "Un PDF sans image ne rétrécit pas.": "A PDF without images will not shrink.", "Fusion : glisse les fichiers pour changer l’ordre.": "Merge: drag files to change the order.", "PDF protégés par mot de passe : non pris en charge.": "Password-protected PDFs are not supported.", "Le poids sous le bouton est calculé en simulant le traitement.": "The size under the button is computed by simulating the processing.", "Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.": "Original format: MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. A video or a rare format becomes an MP3.", "Format et débit originaux : copie sans recompression, rapide et sans perte.": "Original format and bitrate: copied without recompression, fast and lossless.", "FLAC, WAV, AIFF : sans perte, débit ignoré.": "FLAC, WAV, AIFF: lossless, bitrate ignored.", "OGG et OPUS : peu lus par défaut sur iPhone.": "OGG and OPUS: not played by default on iPhone.", "Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.": "First launch: a 32 MB engine is loaded, then it works offline.", "Le poids sous le bouton est fiable (durée × débit).": "The size under the button is reliable (duration × bitrate).", "Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.": "Original format: MP4, MOV, M4V, MKV, WebM are kept. AVI, WMV, FLV come out as MP4.", "Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.": "Original quality and resolution: copied without recompression if the output format is compatible. Otherwise recompressed in high quality.", "H.265 : environ 30 % plus léger, très lent. À faire sur PC.": "H.265: about 30% lighter, very slow. Best done on a PC.", "WebM (VP8) : calcul lent.": "WebM (VP8): slow to process.", "GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.": "GIF: 12 frames/s, no sound, very heavy. A few seconds at 480p.", "Fichiers de plus de 500 Mo : risque de plantage sur iPhone.": "Files over 500 MB: risk of crashing on iPhone.", "Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.": "The size under the button is approximate (±40%), less reliable for H.265, WebM, AVI and GIF.", "plus léger": "lighter", "plus lourd": "heavier", "restantes": "left", "Génération en cours…": "Processing…", "Cela peut prendre plusieurs minutes.": "This may take several minutes.", "Chargement du moteur (32 Mo)…": "Loading the engine (32 MB)…", "Une seule fois, puis disponible hors-ligne.": "One time only, then available offline.", "Fichier": "File", "Estimation…": "Estimating…", "Aucun changement avec ces options": "No change with these options", "Estimation indisponible": "Estimate unavailable", "estimation": "estimate", "Enregistrer": "Save", "Télécharger": "Download", "fusion": "merged", "pages hors limites": "pages out of range", "utilisé (format demandé non supporté ici)": "used (requested format not supported here)", "animation perdue (première image seulement)": "animation lost (first frame only)", "métadonnées conservées uniquement pour JPEG → JPEG (supprimées ici)": "metadata is only kept for JPEG → JPEG (removed here)", "lecture impossible": "cannot read file", "conversion GIF échouée": "GIF conversion failed", "encodage impossible": "encoding failed", "plage de pages invalide": "invalid page range", "Rien à faire": "Nothing to do", "active le nettoyage ou une compression": "enable cleaning or compression", "Erreur": "Error", "PDF illisible ou chiffré": "unreadable or encrypted PDF", "fichiers du moteur manquants": "engine files missing", "aucun changement demandé": "no change requested", "conversion échouée": "conversion failed", "conversion impossible": "conversion not possible", "HEIC : lu directement par Safari. Sur Windows, un décodeur intégré prend le relais (premier usage plus lent).": "HEIC: read directly by Safari. On Windows, a built-in decoder takes over (slower on first use).", "Taille cible : la qualité, puis la taille, s’ajustent seules pour viser ce poids par fichier.": "Target size: quality, then dimensions, adjust automatically to reach this size per file.", "Rotation, recadrage et dimensions exactes ne s’appliquent pas à un GIF conservé en GIF.": "Rotation, cropping and exact dimensions do not apply to a GIF kept as GIF.", "Le bouton « i » d’un fichier affiche ses métadonnées.": "The “i” button on a file shows its metadata.", "Plusieurs résultats : « Tout enregistrer » (ZIP sur PC, partage groupé sur iPhone).": "Several results: “Save all” (ZIP on PC, grouped share on iPhone).", "Taille cible par fichier (Mo)": "Target size per file (MB)", "Facultatif. Remplace le réglage de qualité.": "Optional. Replaces the quality setting.", "Rotation, recadrage, dimensions": "Rotation, cropping, dimensions", "90° vers la droite": "90° clockwise", "90° vers la gauche": "90° counterclockwise", "Recadrage centré": "Centered crop", "Aucun": "None", "1:1 (carré)": "1:1 (square)", "Dimensions exactes (px)": "Exact dimensions (px)", "Ajuster": "Fit", "Remplir": "Fill", "Étirer": "Stretch", "Tient dans la zone, sans déformation.": "Fits inside the box, without distortion.", "Remplit la taille exacte, le surplus est recadré au centre.": "Fills the exact size; the excess is cropped from the center.", "Déforme l’image pour atteindre la taille exacte.": "Distorts the image to reach the exact size.", "Annuler": "Cancel", "Taille cible : compresse par paliers jusqu’au poids visé, si c’est possible.": "Target size: compresses in steps until the target size is reached, if possible.", "Gérer les pages : ◀ ▶ déplacent, ↻ pivote, la corbeille supprime.": "Manage pages: ◀ ▶ move, ↻ rotates, the bin deletes.", "Filigrane : lettres, chiffres et accents seulement.": "Watermark: letters, digits and accents only.", "Signature : dessinée puis ajoutée comme image, sans valeur de signature certifiée.": "Signature: drawn then added as an image, not a certified signature.", "Gérer les pages": "Manage pages", "Filigrane et numéros": "Watermark and page numbers", "Signer": "Sign", "Filigrane (texte)": "Watermark (text)", "En diagonale": "Diagonal", "Couleur": "Color", "Gris": "Gray", "Rouge": "Red", "Bleu": "Blue", "Opacité": "Opacity", "Discrète": "Subtle", "Numéros de page": "Page numbers", "En bas au centre": "Bottom center", "En bas à droite": "Bottom right", "En bas à gauche": "Bottom left", "Ta signature": "Your signature", "Effacer": "Clear", "Dernière": "Last", "Première": "First", "Toutes": "All", "Numéro…": "Number…", "N° de page": "Page no.", "Bas à droite": "Bottom right", "Bas à gauche": "Bottom left", "Bas au centre": "Bottom center", "Au centre": "Center", "Taille": "Size", "Petite": "Small", "Grande": "Large", "Signature dessinée : elle n’a pas la valeur d’une signature électronique certifiée.": "Drawn signature: it is not a certified electronic signature.", "Facultatif. Remplace le niveau de compression.": "Optional. Replaces the compression level.", "Taille cible : le débit est calculé pour viser ce poids (ignoré pour FLAC, WAV, AIFF).": "Target size: the bitrate is calculated to reach this size (ignored for FLAC, WAV, AIFF).", "Couper : sans recompression, la coupe se cale sur le point le plus proche.": "Trim: without recompression, the cut snaps to the nearest cut point.", "Facultatif. Remplace le réglage de débit.": "Optional. Replaces the bitrate setting.", "Couper (début et fin)": "Trim (start and end)", "Début": "Start", "Fin": "End", "Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.": "Format 1:30 or 90 (seconds). Leave empty to keep everything.", "Taille cible : le débit vidéo est calculé pour viser ce poids, avec une précision d’environ 10 %. La résolution baisse si besoin.": "Target size: the video bitrate is calculated to reach this size, with about 10% accuracy. Resolution drops if needed.", "Couper : sans recompression, la coupe se cale sur l’image clé la plus proche.": "Trim: without recompression, the cut snaps to the nearest keyframe.", "Facultatif. Remplace la qualité (la résolution baisse si besoin).": "Optional. Replaces quality (resolution drops if needed).", "Images et PDF scannés. Tout reste sur ton appareil.": "Scanned images and PDFs. Everything stays on your device.", "Premier usage : moteur et langues (environ 8 Mo) à charger, puis fonctionne hors-ligne.": "First use: engine and languages (about 8 MB) are loaded, then it works offline.", "PDF recherchable : le scan garde son apparence, le texte devient sélectionnable.": "Searchable PDF: the scan keeps its look, the text becomes selectable.", "Le résultat dépend de la netteté et de l’éclairage de la photo.": "The result depends on the sharpness and lighting of the photo.", "Langue du texte": "Text language", "Français + Anglais": "French + English", "Français": "French", "Anglais": "English", "Sortie": "Output", "Texte (.txt)": "Text (.txt)", "PDF recherchable": "Searchable PDF", "Texte brut à copier ou enregistrer.": "Plain text to copy or save.", "Photo nette, bien éclairée et droite : meilleur résultat.": "Sharp, well-lit, straight photo: best result.", "Extraire le texte": "Extract text", "Le scan garde son apparence, le texte devient sélectionnable et cherchable.": "The scan keeps its look; the text becomes selectable and searchable.", "Largeur": "Width", "Hauteur": "Height", "Extraire": "Extract", "Appliquer": "Apply", "Ajouter": "Add", "Un seul PDF : réorganise, pivote ou supprime des pages.": "A single PDF: reorder, rotate or delete pages.", "Ajoute un filigrane et/ou des numéros de page.": "Adds a watermark and/or page numbers.", "Dessine ta signature et place-la sur le PDF.": "Draw your signature and place it on the PDF.", "ex : CONFIDENTIEL": "e.g. CONFIDENTIAL", "fin": "end", "ex : 2": "e.g. 2", "ex : 5": "e.g. 5", "ex : 25": "e.g. 25", "Métadonnées": "Metadata", "Lecture…": "Reading…", "Fichier volumineux": "Large file", "Tout enregistrer": "Save all", "Annulé.": "Cancelled.", "Lecture des pages…": "Reading pages…", "seul le premier fichier est utilisé": "only the first file is used", "Réinitialiser": "Reset", "Chargement du moteur OCR…": "Loading the OCR engine…", "caractères": "characters", "Copier": "Copy", "Copié": "Copied", "Aucun texte détecté.": "No text detected.", "présent": "present", "Format non analysé.": "Format not analyzed.", "Aucune métadonnée trouvée.": "No metadata found.", "Aucune donnée sensible": "No sensitive data", "dimensions trop grandes": "dimensions too large", "caractères non pris en charge (lettres, chiffres, accents)": "unsupported characters (letters, digits, accents)", "annulé": "cancelled", "rien à ajouter": "nothing to add", "dessine d’abord ta signature": "draw your signature first", "aucune page": "no pages", "temps invalide (ex : 1:30)": "invalid time (e.g. 1:30)", "la fin doit être après le début": "the end must be after the start", "fichier trop volumineux pour l’inspection": "file too large to inspect", "un autre traitement est en cours": "another job is already running", "risque de plantage sur iPhone. Garde l’écran allumé.": "risk of crashing on iPhone. Keep the screen on.", "le traitement peut être très long.": "processing may take very long.", "Appareil": "Device", "Logiciel": "Software", "Auteur": "Author", "Date de prise de vue": "Date taken", "Objectif": "Lens", "N° de série": "Serial no.", "Position GPS": "GPS position", "Titre": "Title", "Sujet": "Subject", "Mots-clés": "Keywords", "Créateur": "Creator", "Producteur": "Producer", "Création": "Created", "Modification": "Modified"};
 const t=s=>L==='en'&&EN[s]||s;
 const pc=n=>n+(L==='en'?'%':' %');
 const IC={
@@ -200,36 +296,55 @@ const IC={
  pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
  aud:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
  vid:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
- moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+ ocr:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
+ lang:'<path d="M3 5h9M7.5 3v2M5 5c.5 3.5 3 6 6.5 7.5M10.5 5c-.7 3.5-3 6-7 7.5"/><path d="M13.5 20l3.5-8.5 3.5 8.5M14.8 17h4.4"/>',
+ up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+ rot:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
+ left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>'};
 const svg=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
 const HELP={
- img:['Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.','GIF : animation conservée, la qualité règle le nombre de couleurs.','Un GIF converti en JPEG, PNG ou WebP perd son animation.','Garder les métadonnées : JPEG vers JPEG seulement.','Certains iPhone refusent le WebP.','Le poids sous le bouton est une estimation fiable.'],
- pdf:['Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.','Un PDF sans image ne rétrécit pas.','Fusion : glisse les fichiers pour changer l’ordre.','PDF protégés par mot de passe : non pris en charge.','Le poids sous le bouton est calculé en simulant le traitement.'],
- aud:['Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.','Format et débit originaux : copie sans recompression, rapide et sans perte.','FLAC, WAV, AIFF : sans perte, débit ignoré.','OGG et OPUS : peu lus par défaut sur iPhone.','Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.','Le poids sous le bouton est fiable (durée × débit).'],
- vid:['Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.','Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.','H.265 : environ 30 % plus léger, très lent. À faire sur PC.','WebM (VP8) : calcul lent.','GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.','Fichiers de plus de 500 Mo : risque de plantage sur iPhone.','Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.']};
-const NAMES={img:'Images',pdf:'PDF',aud:'Audio',vid:'Vidéo'};
-const F={img:[],pdf:[],aud:[],vid:[]};
+ img:['Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.','HEIC : lu directement par Safari. Sur Windows, un décodeur intégré prend le relais (premier usage plus lent).','Taille cible : la qualité, puis la taille, s’ajustent seules pour viser ce poids par fichier.','Rotation, recadrage et dimensions exactes ne s’appliquent pas à un GIF conservé en GIF.','GIF : animation conservée, la qualité règle le nombre de couleurs.','Un GIF converti en JPEG, PNG ou WebP perd son animation.','Garder les métadonnées : JPEG vers JPEG seulement.','Le bouton « i » d’un fichier affiche ses métadonnées.','Plusieurs résultats : « Tout enregistrer » (ZIP sur PC, partage groupé sur iPhone).','Le poids sous le bouton est une estimation fiable.'],
+ pdf:['Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.','Un PDF sans image ne rétrécit pas.','Taille cible : compresse par paliers jusqu’au poids visé, si c’est possible.','Gérer les pages : ◀ ▶ déplacent, ↻ pivote, la corbeille supprime.','Filigrane : lettres, chiffres et accents seulement.','Signature : dessinée puis ajoutée comme image, sans valeur de signature certifiée.','Fusion : glisse les fichiers pour changer l’ordre.','PDF protégés par mot de passe : non pris en charge.','Le poids sous le bouton est calculé en simulant le traitement.'],
+ aud:['Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.','Format et débit originaux : copie sans recompression, rapide et sans perte.','Taille cible : le débit est calculé pour viser ce poids (ignoré pour FLAC, WAV, AIFF).','Couper : sans recompression, la coupe se cale sur le point le plus proche.','FLAC, WAV, AIFF : sans perte, débit ignoré.','OGG et OPUS : peu lus par défaut sur iPhone.','Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.','Le poids sous le bouton est fiable (durée × débit).'],
+ vid:['Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.','Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.','Taille cible : le débit vidéo est calculé pour viser ce poids, avec une précision d’environ 10 %. La résolution baisse si besoin.','Couper : sans recompression, la coupe se cale sur l’image clé la plus proche.','H.265 : environ 30 % plus léger, très lent. À faire sur PC.','WebM (VP8) : calcul lent.','GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.','Fichiers de plus de 500 Mo : risque de plantage sur iPhone.','Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.'],
+ ocr:['Images et PDF scannés. Tout reste sur ton appareil.','Premier usage : moteur et langues (environ 8 Mo) à charger, puis fonctionne hors-ligne.','PDF recherchable : le scan garde son apparence, le texte devient sélectionnable.','Le résultat dépend de la netteté et de l’éclairage de la photo.']};
+const NAMES={img:'Images',pdf:'PDF',aud:'Audio',vid:'Vidéo',ocr:'OCR'};
+const F={img:[],pdf:[],aud:[],vid:[],ocr:[]},RES={img:[],pdf:[],aud:[],vid:[],ocr:[]},ABORT={};
 const S=id=>$('#'+id);
 const fmt=n=>L==='en'?(n>=1e6?(n/1e6).toFixed(2)+' MB':Math.max(1,Math.round(n/1e3))+' KB'):(n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' Mo':Math.max(1,Math.round(n/1e3))+' Ko');
 const gainTxt=(a,b)=>{const p=Math.round((1-b/a)*100);return p>=0?pc(p)+' '+t('plus léger'):pc(-p)+' '+t('plus lourd')};
 const base=n=>n.replace(/\.[^.]+$/,'');
 const ext=n=>(n.match(/\.(\w+)$/)||['',''])[1].toLowerCase();
 const isVid=f=>f.type.startsWith('video')||/^(mp4|mov|m4v|webm|mkv|avi)$/.test(ext(f.name));
+const isPdf=f=>f.type==='application/pdf'||ext(f.name)==='pdf';
+const isHeic=f=>/^hei[cf]$/.test(ext(f.name))||/hei[cf]/.test(f.type);
+const isGif=f=>f.type==='image/gif'||ext(f.name)==='gif';
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const cl=id=>$('.meta',S(id)).checked;
+const cl=id=>{const m=$('.meta',S(id));return m?m.checked:false};
+const num=id=>{const v=parseFloat(String($('#'+id).value||'').replace(',','.'));return v>0?v:0};
+const tgt=id=>num(id)*1e6;
+const parseT=v=>{v=(v||'').trim().replace(',','.');if(!v)return null;const p=v.split(':');if(p.length>3||p.some(x=>!/^\d+(\.\d+)?$/.test(x)))return NaN;return p.reduce((a,x)=>a*60+parseFloat(x),0)};
 const CLEAN=['-map_metadata','-1','-map_chapters','-1','-fflags','+bitexact'];
+const abs=p=>new URL(p,location.href).href;
+const LOADED={};
+const need=src=>LOADED[src]||(LOADED[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LOADED[src];ko(new Error('fichiers du moteur manquants'))};document.head.appendChild(s)}));
+const LIM={img:60e6,pdf:150e6,aud:300e6,vid:ios?500e6:1.5e9,ocr:40e6};
 
 /* ---------- UI ---------- */
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 const sync=()=>$('#theme').classList.toggle('on',isDark());
-$('#theme').innerHTML=svg('moon');
+$('#theme').innerHTML=svg('moon');$('#lang .lg').innerHTML=svg('lang');
 $('#theme').onclick=()=>{
-  const t=isDark()?'light':'dark';
+  const m=isDark()?'light':'dark';
   try{
-    if(t===(mq.matches?'dark':'light')){delete root.dataset.theme;localStorage.removeItem('ftb-theme')}
-    else{root.dataset.theme=t;localStorage.setItem('ftb-theme',t)}
-  }catch(e){root.dataset.theme=t}
+    if(m===(mq.matches?'dark':'light')){delete root.dataset.theme;localStorage.removeItem('ftb-theme')}
+    else{root.dataset.theme=m;localStorage.setItem('ftb-theme',m)}
+  }catch(e){root.dataset.theme=m}
   sync();
 };
 mq.addEventListener('change',sync);sync();
@@ -239,13 +354,14 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
 });
 document.querySelectorAll('section').forEach(s=>{
-  const id=s.id,opts=s.innerHTML;
-  s.innerHTML='<div class="card"><button class="q" type="button" aria-label="Aide">?</button><div class="help" hidden><ul>'+HELP[id].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><label class="drop">'+svg('up')+'<b>Glisse tes fichiers ici</b><span>ou <u>Parcourir</u></span><input type="file" multiple hidden accept="'+s.dataset.accept+'"></label><ul class="fl"></ul>'+opts+
-  '<label class="sw"><input type="checkbox" class="meta" checked><span><b>Supprimer les métadonnées</b><small>GPS, date, appareil, logiciel…</small></span></label>'+
-  '<button class="go">Compresser / Nettoyer</button>'+
-  '<div class="est" hidden><svg class="ring" viewBox="0 0 36 36"><circle class="rb" cx="18" cy="18" r="15"/><circle class="rf" cx="18" cy="18" r="15" transform="rotate(-90 18 18)" stroke-dasharray="0 94.25"/></svg><div><b class="et"></b><small class="es"></small></div></div>'+
-  '<div class="busy" hidden><p class="bl"></p><div class="sp"><span class="spin"></span><b class="bt"></b></div><div class="bar"><i></i></div><small class="bs"></small></div><div class="res-box"></div></div>';
+  const id=s.id,opts=s.innerHTML,d=s.dataset;
+  s.innerHTML='<div class="card"><button class="q" type="button" aria-label="Aide">?</button><div class="help" hidden><ul>'+HELP[id].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><label class="drop">'+svg('up')+'<b>Glisse tes fichiers ici</b><span>ou <u>Parcourir</u></span><input type="file" multiple hidden accept="'+d.accept+'"></label><ul class="fl"></ul><p class="warn" hidden></p>'+opts+
+  ('nometa' in d?'':'<label class="sw"><input type="checkbox" class="meta" checked><span><b>Supprimer les métadonnées</b><small>GPS, date, appareil, logiciel…</small></span></label>')+
+  '<button class="go">'+(d.btn||'Compresser / Nettoyer')+'</button>'+
+  ('noest' in d?'':'<div class="est" hidden><svg class="ring" viewBox="0 0 36 36"><circle class="rb" cx="18" cy="18" r="15"/><circle class="rf" cx="18" cy="18" r="15" transform="rotate(-90 18 18)" stroke-dasharray="0 94.25"/></svg><div><b class="et"></b><small class="es"></small></div></div>')+
+  '<div class="busy" hidden><p class="bl"></p><div class="sp"><span class="spin"></span><b class="bt"></b></div><div class="bar"><i></i></div><small class="bs"></small><button type="button" class="cx">Annuler</button></div><div class="res-box"></div></div>';
   $('.q',s).onclick=e=>{e.stopPropagation();const h=$('.help',s);const o=h.hidden;document.querySelectorAll('.help').forEach(x=>x.hidden=true);h.hidden=!o};
+  $('.cx',s).onclick=()=>cancel(id);
   const dz=$('.drop',s),inp=$('input[type=file]',dz);
   inp.onchange=()=>{add(id,inp.files);inp.value=''};
   ['dragenter','dragover'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('over')}));
@@ -259,20 +375,31 @@ document.querySelectorAll('select[data-hint]').forEach(sel=>{sel.addEventListene
 const qHint=()=>{const v=+$('#iq').value;$('#qh').textContent=t(v<60?'Forte compression : artefacts visibles.':v<=85?'Bon compromis taille / qualité.':'Quasi sans perte, fichier plus lourd.')};
 $('#iq').addEventListener('input',e=>{$('#qv').textContent=e.target.value;qHint()});
 qHint();
-$('#pact').addEventListener('change',e=>{$('#prange').hidden=e.target.value!=='pages';draw('pdf',true)});
+const updGo=()=>{$('.go',S('pdf')).textContent=$('#pact').selectedOptions[0].dataset.b};
+$('#pact').addEventListener('change',()=>{
+  const a=$('#pact').value;
+  $('#prange').hidden=a!=='pages';$('#pgbox').hidden=a!=='edit';$('#pmark').hidden=a!=='mark';$('#psign').hidden=a!=='sign';
+  updGo();draw('pdf',true);if(a==='edit')pgLoad();
+});
+$('#spg').addEventListener('change',()=>$('#spnw').hidden=$('#spg').value!=='n');
 
-function add(id,list){F[id].push(...list);draw(id)}
+/* ---------- liste de fichiers ---------- */
+function add(id,list){F[id].push(...list);draw(id);if(id==='pdf'&&$('#pact').value==='edit')pgLoad()}
 function draw(id,keep){
   const ul=$('.fl',S(id)),mg=id==='pdf'&&$('#pact').value==='merge',srt=mg&&F[id].length>1;
   ul.innerHTML='';ul.classList.toggle('num',mg);
   F[id].forEach((f,i)=>{
     const li=document.createElement('li');li.dataset.i=i;
-    li.innerHTML=svg(id)+'<span></span><small></small>'+(srt?'<button class="grip" aria-label="'+t('Déplacer')+'">'+svg('grip')+'</button>':'')+'<button class="rm" aria-label="'+t('Retirer')+'">'+svg('x')+'</button>';
+    li.innerHTML=svg(id)+'<span></span><small></small><button class="inf" aria-label="'+t('Métadonnées')+'">'+svg('info')+'</button>'+(srt?'<button class="grip" aria-label="'+t('Déplacer')+'">'+svg('grip')+'</button>':'')+'<button class="rm" aria-label="'+t('Retirer')+'">'+svg('x')+'</button>';
     $('span',li).textContent=f.name;$('small',li).textContent=fmt(f.size);
-    $('.rm',li).onclick=()=>{F[id].splice(i,1);draw(id)};
+    $('.rm',li).onclick=()=>{F[id].splice(i,1);draw(id);if(id==='pdf'&&$('#pact').value==='edit')pgLoad()};
+    $('.inf',li).onclick=()=>{let m=$('.mi',li);if(m){m.remove();return}m=document.createElement('div');m.className='mi';m.textContent=t('Lecture…');li.appendChild(m);inspect(id,f,m)};
     if(srt)$('.grip',li).onpointerdown=e=>drag(e,id,ul,li);
     ul.appendChild(li);
   });
+  const w=$('.warn',S(id)),big=F[id].filter(f=>f.size>LIM[id]);
+  w.hidden=!big.length;
+  if(big.length)w.textContent=t('Fichier volumineux')+' ('+fmt(Math.max(...big.map(f=>f.size)))+') : '+t(ios?'risque de plantage sur iPhone. Garde l’écran allumé.':'le traitement peut être très long.');
   if(!keep)schedule(id);
 }
 function drag(e,id,ul,li){
@@ -294,6 +421,8 @@ function drag(e,id,ul,li){
   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
   place(e.clientY);
 }
+
+/* ---------- enregistrement, ZIP, résultats ---------- */
 async function out(name,blob){
   const f=new File([blob],name,{type:blob.type});
   if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){
@@ -302,8 +431,40 @@ async function out(name,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
 }
+const CRC=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}return T})();
+const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return ~c>>>0};
+async function zip(list){
+  const enc=new TextEncoder(),parts=[],cd=[],seen={};let off=0,cds=0;
+  for(const r of list){
+    let name=r.name;if(seen[name]){const e=ext(name);name=base(name)+' ('+seen[name]+')'+(e?'.'+e:'')}
+    seen[r.name]=(seen[r.name]||0)+1;
+    const data=new Uint8Array(await r.blob.arrayBuffer()),nm=enc.encode(name),crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nm.length,true);
+    parts.push(lh.buffer,nm,data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(ch.buffer,nm);cds+=46+nm.length;off+=30+nm.length+data.length;
+  }
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,list.length,true);end.setUint16(10,list.length,true);end.setUint32(12,cds,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cd,end.buffer],{type:'application/zip'});
+}
+async function saveAll(list){
+  const files=list.map(r=>new File([r.blob],r.name,{type:r.blob.type}));
+  if(ios&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e.name==='AbortError')return}}
+  await out('FileToolbox.zip',await zip(list));
+}
+function bulk(id,b){
+  const bt=document.createElement('button');bt.className='all';
+  bt.innerHTML=svg('dl')+'<span>'+t('Tout enregistrer')+' ('+RES[id].length+')</span>';
+  bt.onclick=()=>saveAll(RES[id]);b.prepend(bt);
+}
 function reset(id){const b=$('.res-box',S(id));b.textContent='';return b}
 function row(b,name,a,blob){
+  const id=b.closest('section').id;RES[id].push({name,blob});
   const r=document.createElement('div');r.className='res';
   const d=document.createElement('div');d.textContent=name;
   const s=document.createElement('small');s.textContent=fmt(a)+' → '+fmt(blob.size);d.appendChild(s);
@@ -327,12 +488,32 @@ function busy(id,o){
   $('.bt',b).textContent=t('Génération en cours…');
   $('.bs',b).textContent=has?pc(p)+(o.eta?' · '+o.eta:''):(o.note||t('Cela peut prendre plusieurs minutes.'));
 }
-const prog=(id,l)=>busy(id,{label:l});
-/* ---------- Estimation ---------- */
-const T={},K={};
+
+/* ---------- lancement, annulation ---------- */
+let RUN=null,ff=null,onP=()=>{},OCRW=null;
+function cancel(id){
+  ABORT[id]=true;
+  if(ff){try{ff.terminate()}catch(e){}ff=null}
+  if(OCRW){try{OCRW.terminate()}catch(e){}OCRW=null}
+}
+async function job(id,fn){
+  const files=F[id];if(!files.length)return;
+  const b=reset(id);
+  if(RUN){fail(b,'Erreur','un autre traitement est en cours');return}
+  RUN=id;ABORT[id]=false;RES[id]=[];
+  const btn=$('.go',S(id));btn.disabled=true;
+  let lock;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
+  try{await fn(b,files)}catch(e){if(!ABORT[id])fail(b,'Erreur',e.message||'conversion impossible')}
+  if(ABORT[id]){const p=document.createElement('p');p.className='note';p.textContent=t('Annulé.');b.appendChild(p)}
+  busy(id,null);btn.disabled=false;RUN=null;lock&&lock.release();
+  if(RES[id].length>1)bulk(id,b);
+}
+
+/* ---------- estimation ---------- */
+const T={},K={},EST={};
 function schedule(id){
   clearTimeout(T[id]);K[id]=(K[id]||0)+1;
-  const e=$('.est',S(id));
+  const e=$('.est',S(id));if(!e)return;
   if(!F[id].length){e.hidden=true;return}
   T[id]=setTimeout(()=>estimate(id),450);
 }
@@ -362,12 +543,22 @@ function meta(f){
   MC.set(f,p);return p;
 }
 
+
 /* ---------- Images ---------- */
 const extOf={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
-const isGif=f=>f.type==='image/gif'||ext(f.name)==='gif';
 const gifColors=o=>Math.max(2,Math.min(256,Math.round(32+(o.q*100-30)/70*224)));
+const mkC=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const toB=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
+async function bmpOf(f){
+  try{return await createImageBitmap(f)}catch(e){
+    if(!isHeic(f))throw e;
+    await need('lib/heic2any.min.js');
+    const r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});
+    return createImageBitmap(Array.isArray(r)?r[0]:r);
+  }
+}
 async function encGif(f,o){
-  const bmp=await createImageBitmap(f),k=o.mx?Math.min(1,o.mx/Math.max(bmp.width,bmp.height)):1;
+  const bmp=await bmpOf(f),k=o.mx?Math.min(1,o.mx/Math.max(bmp.width,bmp.height)):1;
   const w=Math.max(2,Math.round(bmp.width*k)),h=Math.max(2,Math.round(bmp.height*k));bmp.close&&bmp.close();
   const m=await getFF('img');
   try{
@@ -376,9 +567,10 @@ async function encGif(f,o){
     const vf=(k<1?'scale='+w+':'+h+':flags=lanczos,':'')+'split[a][b];[a]palettegen=max_colors='+gifColors(o)+'[p];[b][p]paletteuse';
     if(await m.exec(['-i','in.gif',...(o.clean?CLEAN:[]),'-vf',vf,'out.gif'])!==0)throw new Error('conversion GIF échouée');
     return{blob:new Blob([await m.readFile('out.gif')],{type:'image/gif'}),want:'image/gif',kept:true};
-  }finally{for(const n of['in.gif','out.gif'])try{await m.deleteFile(n)}catch(e){}}
+  }finally{if(ff)for(const n of['in.gif','out.gif'])try{await ff.deleteFile(n)}catch(e){}}
 }
-const imgO=c=>({fmt:$('#ifmt').value,q:$('#iq').value/100,mx:+$('#imax').value,clean:c});
+const imgO=c=>({fmt:$('#ifmt').value,q:$('#iq').value/100,mx:+$('#imax').value,clean:c,target:tgt('itg'),rot:+$('#irot').value,crop:$('#icrop').value,
+  W:Math.round(num('iw')),H:Math.round(num('ih')),mode:$('#imode').value});
 async function exifSeg(f){
   const b=new DataView(await f.slice(0,262144).arrayBuffer());
   if(b.byteLength<4||b.getUint16(0)!==0xFFD8)return null;
@@ -386,8 +578,8 @@ async function exifSeg(f){
   while(o+4<b.byteLength){
     const m=b.getUint16(o),l=b.getUint16(o+2);
     if(m===0xFFE1&&b.getUint32(o+4)===0x45786966){
-      const seg=new Uint8Array(b.buffer.slice(o,o+2+l)),dv=new DataView(seg.buffer),t=10,le=dv.getUint16(t)===0x4949;
-      const i0=t+dv.getUint32(t+4,le),n=dv.getUint16(i0,le);
+      const seg=new Uint8Array(b.buffer.slice(o,o+2+l)),dv=new DataView(seg.buffer),T=10,le=dv.getUint16(T)===0x4949;
+      const i0=T+dv.getUint32(T+4,le),n=dv.getUint16(i0,le);
       for(let k=0;k<n;k++){const e=i0+2+k*12;if(dv.getUint16(e,le)===0x112)dv.setUint16(e+8,1,le)}
       return seg;
     }
@@ -398,41 +590,64 @@ async function exifSeg(f){
 }
 async function encImg(f,o){
   const want=o.fmt==='orig'?(extOf[f.type]?f.type:'image/jpeg'):o.fmt;
-  const bmp=await createImageBitmap(f);
-  const k=o.mx?Math.min(1,o.mx/Math.max(bmp.width,bmp.height)):1;
-  const w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);
-  const c=document.createElement('canvas');c.width=w;c.height=h;
-  const x=c.getContext('2d');
-  if(want==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}
-  x.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();
-  let blob=await new Promise(r=>c.toBlob(r,want,o.q));
+  const bmp=await bmpOf(f);let src=bmp,sw=bmp.width,sh=bmp.height;
+  if(o.rot){
+    const c0=o.rot===180?mkC(sw,sh):mkC(sh,sw),x0=c0.getContext('2d');
+    if(o.rot===90){x0.translate(sh,0);x0.rotate(Math.PI/2)}else if(o.rot===180){x0.translate(sw,sh);x0.rotate(Math.PI)}else{x0.translate(0,sw);x0.rotate(-Math.PI/2)}
+    x0.drawImage(bmp,0,0);src=c0;sw=c0.width;sh=c0.height;
+  }
+  let cx=0,cy=0,cw=sw,ch=sh,ow,oh;
+  const crop=(a,b)=>{const q=a/b;if(cw/ch>q){const nw=ch*q;cx+=(cw-nw)/2;cw=nw}else{const nh=cw/q;cy+=(ch-nh)/2;ch=nh}};
+  if(o.crop){const [a,b]=o.crop.split(':').map(Number);crop(a,b)}
+  if(o.W||o.H){
+    if(o.W&&o.H){
+      if(o.mode==='fill'){crop(o.W,o.H);ow=o.W;oh=o.H}
+      else if(o.mode==='stretch'){ow=o.W;oh=o.H}
+      else{const k=Math.min(o.W/cw,o.H/ch);ow=Math.round(cw*k);oh=Math.round(ch*k)}
+    }else if(o.W){ow=o.W;oh=Math.round(ch*o.W/cw)}else{oh=o.H;ow=Math.round(cw*o.H/ch)}
+  }else{const k=o.mx?Math.min(1,o.mx/Math.max(cw,ch)):1;ow=Math.round(cw*k);oh=Math.round(ch*k)}
+  ow=Math.max(1,ow);oh=Math.max(1,oh);
+  if(ow>16384||oh>16384||(ios&&ow*oh>16777216))throw new Error('dimensions trop grandes');
+  const draw=k=>{
+    const w=Math.max(1,Math.round(ow*k)),h=Math.max(1,Math.round(oh*k)),c=mkC(w,h),x=c.getContext('2d');
+    if(want==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}
+    x.drawImage(src,cx,cy,cw,ch,0,0,w,h);return c;
+  };
+  const fit=async c=>{
+    const b=await toB(c,want,o.q);
+    if(!o.target||b.size<=o.target||want==='image/png')return b;
+    let lo=.25,hi=o.q,best=null;
+    for(let i=0;i<6;i++){const m=(lo+hi)/2,x=await toB(c,want,m);if(x.size<=o.target){best=x;lo=m}else hi=m}
+    return best||await toB(c,want,.25);
+  };
+  let k=1,c=draw(1),blob=await fit(c);
+  if(o.target)while(blob&&blob.size>o.target&&k>.12){k*=.85;c=draw(k);blob=await fit(c)}
+  bmp.close&&bmp.close();
   if(!blob)throw new Error('encodage impossible');
   let kept=false;
   if(!o.clean&&blob.type==='image/jpeg'&&f.type==='image/jpeg'){
     const seg=await exifSeg(f);
     if(seg){blob=new Blob([blob.slice(0,2),seg,blob.slice(2)],{type:'image/jpeg'});kept=true}
   }
-  return{blob,w,h,want,kept};
+  return{blob,w:Math.round(ow*k),h:Math.round(oh*k),want,kept};
 }
-const EST={};
 EST.img=async(fs,c)=>{
   const o=imgO(c),G=f=>o.fmt==='orig'&&isGif(f);
   let a=0,b=0,gi=0,go=0;
   for(const f of fs.filter(G)){
-    const bm=await createImageBitmap(f),k=o.mx?Math.min(1,o.mx/Math.max(bm.width,bm.height)):1;bm.close&&bm.close();
+    const bm=await bmpOf(f),k=o.mx?Math.min(1,o.mx/Math.max(bm.width,bm.height)):1;bm.close&&bm.close();
     gi+=f.size;go+=f.size*k*k*(.55+.45*gifColors(o)/256);
   }
   const rest=fs.filter(f=>!G(f));
   for(const f of rest.slice(0,2)){try{const r=await encImg(f,o);a+=f.size;b+=r.blob.size}catch(e){}}
   if(rest.length&&!a)return null;
-  const rt=rest.reduce((t,f)=>t+f.size,0);
+  const rt=rest.reduce((s,f)=>s+f.size,0);
   return{i:gi+rt,o:go+(a?rt*b/a:0)};
 };
-$('.go',S('img')).onclick=async()=>{
-  const files=F.img;if(!files.length)return;
-  const b=reset('img'),btn=$('.go',S('img'));btn.disabled=true;
+$('.go',S('img')).onclick=()=>job('img',async(b,files)=>{
   const c=cl('img'),sfx=c?'_clean':'_opt';
   for(const [k,f] of files.entries()){
+    if(ABORT.img)break;
     busy('img',{label:t('Image')+' '+(k+1)+'/'+files.length+' : '+f.name,p:files.length>1?k/files.length:undefined});await tick();
     try{
       const o=imgO(c),r=await(o.fmt==='orig'&&isGif(f)?encGif(f,o):encImg(f,o)),ext2=extOf[r.blob.type]||'jpg';
@@ -440,10 +655,9 @@ $('.go',S('img')).onclick=async()=>{
       if(r.blob.type!==r.want)fail(b,f.name,ext2.toUpperCase()+' '+t('utilisé (format demandé non supporté ici)'));
       if(isGif(f)&&r.want!=='image/gif')fail(b,f.name,'animation perdue (première image seulement)');
       if(!c&&!r.kept)fail(b,f.name,'métadonnées conservées uniquement pour JPEG → JPEG (supprimées ici)');
-    }catch(e){fail(b,f.name,e.message||'lecture impossible')}
+    }catch(e){if(ABORT.img)break;fail(b,f.name,e.message||'lecture impossible')}
   }
-  busy('img',null);btn.disabled=false;
-};
+});
 
 /* ---------- PDF ---------- */
 function scrub(d){
@@ -462,8 +676,7 @@ function parseRange(s,n){
   }
   return o;
 }
-const loadPdf=async f=>PDFLib.PDFDocument.load(await f.arrayBuffer(),{updateMetadata:false});
-const PQ={1:[.8,2000],2:[.65,1600],3:[.5,1200]};
+const PQ={1:[.8,2000],2:[.65,1600],3:[.5,1200],4:[.4,1000],5:[.3,800]};
 async function shrink(d,lvl){
   if(lvl==='0')return;
   const {PDFName:N,PDFRawStream:R}=PDFLib,[q,px]=PQ[lvl];
@@ -475,9 +688,8 @@ async function shrink(d,lvl){
     try{
       const bmp=await createImageBitmap(new Blob([ob.contents],{type:'image/jpeg'}));
       const k=Math.min(1,px/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);
-      const c=document.createElement('canvas');c.width=w;c.height=h;
-      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();
-      const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+      const c=mkC(w,h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();
+      const bl=await toB(c,'image/jpeg',q);
       if(!bl||bl.size>ob.contents.length*0.9)continue;
       const ns=d.context.stream(new Uint8Array(await bl.arrayBuffer()),{Type:'XObject',Subtype:'Image',Width:w,Height:h,ColorSpace:'DeviceRGB',BitsPerComponent:8,Filter:'DCTDecode'});
       const sm=dc.get(N.of('SMask'));if(sm)ns.dict.set(N.of('SMask'),sm);
@@ -485,46 +697,169 @@ async function shrink(d,lvl){
     }catch(e){}
   }
 }
-const pdfO=c=>({act:$('#pact').value,comp:$('#pcomp').value,rng:$('#pr').value,clean:c});
-async function procPdf(files,o){
-  const R=[],sfx=o.clean?'_clean':'_opt';
-  const fin=async d=>{await shrink(d,o.comp);if(o.clean)scrub(d);return new Blob([await d.save()],{type:'application/pdf'})};
-  if(o.act==='merge'){
-    const d=await PDFLib.PDFDocument.create({updateMetadata:false});let tot=0;
-    for(const f of files){tot+=f.size;const s=await loadPdf(f);(await d.copyPages(s,s.getPageIndices())).forEach(p=>d.addPage(p))}
-    R.push({name:t('fusion')+sfx+'.pdf',a:tot,blob:await fin(d)});
-  }else for(const f of files){
-    try{
-      const s=await loadPdf(f);let d=s,n=base(f.name)+sfx;
-      if(o.act==='pages'){
-        const idx=parseRange(o.rng,s.getPageCount());
-        d=await PDFLib.PDFDocument.create({updateMetadata:false});
-        (await d.copyPages(s,idx)).forEach(p=>d.addPage(p));n=base(f.name)+'_pages';
+async function subDoc(src,idx,rots){
+  const d=await PDFLib.PDFDocument.create({updateMetadata:false});
+  (await d.copyPages(src,idx)).forEach((p,i)=>{d.addPage(p);if(rots&&rots[i])p.setRotation(PDFLib.degrees((p.getRotation().angle+rots[i])%360))});
+  return d;
+}
+async function applyMark(d,o){
+  const {rgb,degrees,StandardFonts}=PDFLib;
+  const font=await d.embedFont(StandardFonts.HelveticaBold),pages=d.getPages(),N=pages.length;
+  const col={gray:rgb(.45,.45,.45),red:rgb(.8,.1,.1),blue:rgb(.1,.25,.8)}[o.wcol];
+  try{
+    pages.forEach((p,i)=>{
+      const {width:W,height:H}=p.getSize();
+      if(o.wtxt){
+        const w1=font.widthOfTextAtSize(o.wtxt,1),ang=o.wdiag?Math.PI/4:0,avail=o.wdiag?Math.hypot(W,H)*.7:W*.8;
+        const size=Math.min(150,avail/w1),w=w1*size,hh=size*.35,cs=Math.cos(ang),sn=Math.sin(ang);
+        p.drawText(o.wtxt,{x:W/2-(w/2*cs-hh*sn),y:H/2-(w/2*sn+hh*cs),size,font,color:col,opacity:o.wop,rotate:degrees(ang*180/Math.PI)});
       }
-      R.push({name:n+'.pdf',a:f.size,blob:await fin(d)});
+      if(o.pnum){
+        const s=(i+1)+' / '+N,w=font.widthOfTextAtSize(s,10);
+        p.drawText(s,{x:o.pnum==='bc'?(W-w)/2:o.pnum==='br'?W-w-36:36,y:24,size:10,font,color:rgb(.3,.3,.3)});
+      }
+    });
+  }catch(e){if(/encode/i.test(e.message))throw new Error('caractères non pris en charge (lettres, chiffres, accents)');throw e}
+}
+async function applySign(d,o,bytes){
+  const img=await d.embedPng(bytes),pages=d.getPages(),N=pages.length;
+  const idx=o.spg==='all'?pages.map((_,i)=>i):o.spg==='first'?[0]:o.spg==='n'?[Math.min(Math.max(o.spn||1,1),N)-1]:[N-1];
+  for(const i of idx){
+    const p=pages[i],{width:W,height:H}=p.getSize(),w=W*o.ssz,h=w*img.height/img.width,m=W*.05;
+    const x=o.spos==='bl'?m:o.spos==='br'?W-w-m:(W-w)/2,y=o.spos==='c'?(H-h)/2:m*1.5;
+    p.drawImage(img,{x,y,width:w,height:h});
+  }
+}
+const pdfO=c=>({act:$('#pact').value,comp:$('#pcomp').value,rng:$('#pr').value,clean:c,target:tgt('ptg'),
+  wtxt:$('#wtxt').value.trim(),wop:+$('#wop').value,wdiag:$('#wor').value==='diag',wcol:$('#wcol').value,pnum:$('#pnum').value,
+  spg:$('#spg').value,spn:Math.round(num('spn')),spos:$('#spos').value,ssz:+$('#ssz').value});
+async function finish(make,o){
+  let blob;
+  for(const l of(o.target?[0,1,2,3,4,5]:[+o.comp])){
+    if(RUN==='pdf'&&ABORT.pdf)throw new Error('annulé');
+    const d=await make();await shrink(d,String(l));if(o.clean)scrub(d);
+    blob=new Blob([await d.save()],{type:'application/pdf'});
+    if(!o.target||blob.size<=o.target)break;
+  }
+  return blob;
+}
+async function procPdf(files,o){
+  const R=[],sfx=o.clean?'_clean':'_opt',PD=PDFLib.PDFDocument,LD=ab=>PD.load(ab,{updateMetadata:false});
+  if(o.act==='mark'&&!o.wtxt&&!o.pnum)throw new Error('rien à ajouter');
+  const sig=o.act==='sign'?await sigBytes():null;
+  if(o.act==='sign'&&!sig)throw new Error('dessine d’abord ta signature');
+  if(o.act==='merge'){
+    const srcs=[];let tot=0;
+    for(const f of files){tot+=f.size;srcs.push(await f.arrayBuffer())}
+    const make=async()=>{const d=await PD.create({updateMetadata:false});for(const ab of srcs){const s=await LD(ab);(await d.copyPages(s,s.getPageIndices())).forEach(p=>d.addPage(p))}return d};
+    R.push({name:t('fusion')+sfx+'.pdf',a:tot,blob:await finish(make,o)});
+    return R;
+  }
+  for(const f of(o.act==='edit'?files.slice(0,1):files)){
+    try{
+      const ab=await f.arrayBuffer();let make=()=>LD(ab),n=base(f.name)+sfx;
+      if(o.act==='pages'){const s=await LD(ab),idx=parseRange(o.rng,s.getPageCount());make=async()=>subDoc(await LD(ab),idx);n=base(f.name)+'_pages'}
+      else if(o.act==='edit'){
+        if(!PG.pages.length)throw new Error('aucune page');
+        make=async()=>subDoc(await LD(ab),PG.pages.map(p=>p.n-1),PG.pages.map(p=>p.rot));n=base(f.name)+'_edit';
+      }
+      else if(o.act==='mark'){make=async()=>{const d=await LD(ab);await applyMark(d,o);return d};n=base(f.name)+'_mark'}
+      else if(o.act==='sign'){make=async()=>{const d=await LD(ab);await applySign(d,o,sig);return d};n=base(f.name)+'_signed'}
+      R.push({name:n+'.pdf',a:f.size,blob:await finish(make,o)});
     }catch(e){R.push({name:f.name,err:e.message||'PDF illisible ou chiffré'})}
   }
   return R;
 }
 EST.pdf=async(fs,c)=>{
-  const o=pdfO(c);if(o.act==='single'&&!c&&o.comp==='0')return'none';
+  const o=pdfO(c);
+  if(o.act==='single'&&!c&&o.comp==='0'&&!o.target)return'none';
+  if(o.act==='mark'&&!o.wtxt&&!o.pnum)return'none';
+  if(o.act==='sign'&&!SIG.has)return'none';
   if(fs.reduce((s,f)=>s+f.size,0)>40e6)return null;
   const R=await procPdf(fs,o);if(R.some(r=>r.err))return null;
   return{i:R.reduce((s,r)=>s+r.a,0),o:R.reduce((s,r)=>s+r.blob.size,0)};
 };
-$('.go',S('pdf')).onclick=async()=>{
-  const files=F.pdf;if(!files.length)return;
-  const b=reset('pdf'),btn=$('.go',S('pdf'));btn.disabled=true;
+$('.go',S('pdf')).onclick=()=>job('pdf',async(b,files)=>{
   const o=pdfO(cl('pdf'));
+  if(o.act==='single'&&!o.clean&&o.comp==='0'&&!o.target){fail(b,'Rien à faire','active le nettoyage ou une compression');return}
   busy('pdf',{label:files.map(f=>f.name).join(', ')});await tick();
-  if(o.act==='single'&&!o.clean&&o.comp==='0')fail(b,'Rien à faire','active le nettoyage ou une compression');
-  else try{(await procPdf(files,o)).forEach(r=>r.err?fail(b,r.name,r.err):row(b,r.name,r.a,r.blob))}
-  catch(e){fail(b,'Erreur',e.message||'PDF illisible ou chiffré')}
-  busy('pdf',null);btn.disabled=false;
-};
+  (await procPdf(files,o)).forEach(r=>r.err?fail(b,r.name,r.err):row(b,r.name,r.a,r.blob));
+});
+
+/* ---------- PDF : éditeur de pages ---------- */
+const PG={file:null,doc:null,all:[],pages:[],obs:null};
+async function pgLoad(){
+  const box=$('#pgbox'),f=F.pdf[0];
+  if(!f){PG.file=null;PG.all=PG.pages=[];box.textContent='';return}
+  if(PG.file===f)return renderPg();
+  PG.file=f;PG.all=PG.pages=[];box.textContent=t('Lecture des pages…');
+  try{
+    await need('lib/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+    PG.doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+    PG.all=Array.from({length:PG.doc.numPages},(_,i)=>({n:i+1,rot:0,cv:null}));PG.pages=[...PG.all];
+    renderPg();schedule('pdf');
+  }catch(e){PG.file=null;box.textContent=t('PDF illisible ou chiffré')}
+}
+async function thumb(p,th){
+  try{
+    const pg=await PG.doc.getPage(p.n),v0=pg.getViewport({scale:1}),sc=Math.min(130/v0.height,100/v0.width)*(window.devicePixelRatio||1);
+    const v=pg.getViewport({scale:sc}),c=mkC(Math.ceil(v.width),Math.ceil(v.height));
+    await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+    p.cv=c;c.style.transform='rotate('+p.rot+'deg)';th.replaceChildren(c);
+  }catch(e){}
+}
+function renderPg(){
+  const box=$('#pgbox');box.textContent='';
+  const top=document.createElement('div');top.className='row2';
+  const info=document.createElement('p');info.className='note';info.style.margin='0';
+  info.textContent=PG.pages.length+' / '+PG.all.length+' '+t('pages')+(F.pdf.length>1?' · '+t('seul le premier fichier est utilisé'):'');
+  const rs=document.createElement('button');rs.type='button';rs.className='cx';rs.style.margin='0';rs.textContent=t('Réinitialiser');
+  rs.onclick=()=>{PG.all.forEach(p=>{p.rot=0});PG.pages=[...PG.all];renderPg();schedule('pdf')};
+  top.append(info,rs);box.appendChild(top);
+  const g=document.createElement('div');g.className='pg';
+  if(PG.obs)PG.obs.disconnect();
+  PG.obs=typeof IntersectionObserver==='undefined'?{observe:el=>thumb(el._p,el),unobserve(){},disconnect(){}}:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){PG.obs.unobserve(e.target);thumb(e.target._p,e.target)}}),{rootMargin:'250px'});
+  PG.pages.forEach((p,i)=>{
+    const c=document.createElement('div');c.className='pc';
+    c.innerHTML='<div class="th"></div><span class="pn">'+(i+1)+'</span><div class="pb"><button type="button" data-a="l">'+svg('left')+'</button><button type="button" data-a="rot">'+svg('rot')+'</button><button type="button" data-a="del">'+svg('trash')+'</button><button type="button" data-a="r">'+svg('right')+'</button></div>';
+    const th=$('.th',c);th._p=p;
+    if(p.cv){p.cv.style.transform='rotate('+p.rot+'deg)';th.appendChild(p.cv)}else{th.textContent='p.'+p.n;PG.obs.observe(th)}
+    c.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{
+      const a=bt.dataset.a;
+      if(a==='l'&&i>0)[PG.pages[i-1],PG.pages[i]]=[PG.pages[i],PG.pages[i-1]];
+      else if(a==='r'&&i<PG.pages.length-1)[PG.pages[i+1],PG.pages[i]]=[PG.pages[i],PG.pages[i+1]];
+      else if(a==='rot')p.rot=(p.rot+90)%360;
+      else if(a==='del')PG.pages.splice(i,1);
+      else return;
+      renderPg();schedule('pdf');
+    });
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+}
+
+/* ---------- PDF : signature ---------- */
+const SIG={has:false};let sigBB=null;
+(()=>{
+  const c=$('#pad'),x=c.getContext('2d');if(!x)return;let down=false;
+  x.strokeStyle='#10256b';x.lineWidth=4;x.lineCap=x.lineJoin='round';
+  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  const grow=(a,b)=>{sigBB=sigBB?[Math.min(sigBB[0],a),Math.min(sigBB[1],b),Math.max(sigBB[2],a),Math.max(sigBB[3],b)]:[a,b,a,b]};
+  c.onpointerdown=e=>{e.preventDefault();down=true;try{c.setPointerCapture(e.pointerId)}catch(z){}const[a,b]=pt(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b);x.stroke();grow(a,b);SIG.has=true};
+  c.onpointermove=e=>{if(!down)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke();grow(a,b)};
+  const end=()=>{if(down){down=false;schedule('pdf')}};
+  c.onpointerup=end;c.onpointercancel=end;
+  $('#padclr').onclick=()=>{x.clearRect(0,0,c.width,c.height);SIG.has=false;sigBB=null;schedule('pdf')};
+})();
+async function sigBytes(){
+  if(!SIG.has||!sigBB)return null;
+  const c=$('#pad'),m=8,x0=Math.max(0,sigBB[0]-m),y0=Math.max(0,sigBB[1]-m),w=Math.min(c.width,sigBB[2]+m)-x0,h=Math.min(c.height,sigBB[3]+m)-y0;
+  const o=mkC(Math.max(1,w),Math.max(1,h));o.getContext('2d').drawImage(c,x0,y0,w,h,0,0,w,h);
+  return new Uint8Array(await(await toB(o,'image/png')).arrayBuffer());
+}
+
 
 /* ---------- Audio / Vidéo (ffmpeg.wasm local) ---------- */
-let ff,onP=()=>{};
 async function getFF(id){
   if(ff)return ff;
   const {FFmpeg}=await import('./ffmpeg/index.js');
@@ -533,66 +868,82 @@ async function getFF(id){
   busy(id,{label:t('Chargement du moteur (32 Mo)…'),note:t('Une seule fois, puis disponible hors-ligne.')});
   const parts=await Promise.all([0,1,2].map(i=>fetch('ffmpeg/core.wasm.part0'+i).then(r=>{if(!r.ok)throw new Error('fichiers du moteur manquants');return r.blob()})));
   const wasmURL=URL.createObjectURL(new Blob(parts,{type:'application/wasm'}));
-  await f.load({coreURL:new URL('ffmpeg/ffmpeg-core.js',location.href).href,wasmURL});
+  await f.load({coreURL:abs('ffmpeg/ffmpeg-core.js'),wasmURL});
   return ff=f;
 }
 const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',aiff:'audio/aiff',avi:'video/x-msvideo',gif:'image/gif',flac:'audio/flac',ogg:'audio/ogg',opus:'audio/ogg',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',mkv:'video/x-matroska',webm:'video/webm'};
-const audO=c=>({fmt:$('#afmt').value,br:$('#abr').value,clean:c});
-const vidO=c=>({fmt:$('#vfmt').value,q:$('#vq').value,h:+$('#vh').value,clean:c});
+const audO=c=>({fmt:$('#afmt').value,br:$('#abr').value,clean:c,target:tgt('atg'),ss:parseT($('#ass').value),to:parseT($('#ato').value)});
+const vidO=c=>({fmt:$('#vfmt').value,q:$('#vq').value,h:+$('#vh').value,clean:c,target:tgt('vtg'),ss:parseT($('#vss').value),to:parseT($('#vto').value)});
+function trimInfo(o,d){
+  const s0=o.ss||0,fin=isFinite(d),e1=o.to!=null?(fin?Math.min(o.to,d):o.to):(fin?d:NaN);
+  const dEff=isFinite(e1)?Math.max(.1,e1-s0):NaN;
+  return{dEff,trim:s0>0||o.to!=null,pre:s0>0?['-ss',''+s0]:[],dur:o.to!=null&&isFinite(dEff)?['-t',''+dEff]:[]};
+}
 function planAud(f,d,o){
   let e0=ext(f.name);if(e0==='aif')e0='aiff';
   const v=isVid(f),known=!v&&['mp3','m4a','aac','wav','aiff','flac','ogg','opus'].includes(e0);
-  const fm=o.fmt==='orig'?(known?e0:'mp3'):o.fmt;
-  const ob=v||!isFinite(d)?128:Math.min(320,Math.max(32,Math.round(f.size*8/d/1000)));
-  const br=o.br==='orig'?ob+'k':o.br;
-  if(o.fmt==='orig'&&o.br==='orig'&&known)return o.clean?{ext:fm,args:['-vn',...CLEAN,'-c','copy'],size:f.size}:null;
-  const COD={mp3:'libmp3lame',m4a:'aac',aac:'aac',ogg:'libvorbis',opus:'libopus',flac:'flac',wav:'pcm_s16le',aiff:'pcm_s16be'};
+  const fm=o.fmt==='orig'?(known?e0:'mp3'):o.fmt,fin=isFinite(d),{dEff,trim,pre,dur}=trimInfo(o,d);
+  const ob=v||!fin?128:Math.min(320,Math.max(32,Math.round(f.size*8/d/1000)));
   const lossless=['wav','aiff','flac'].includes(fm);
-  return{ext:fm,args:['-vn',...(o.clean?CLEAN:[]),'-c:a',COD[fm],...(lossless?[]:['-b:a',br])],
-    size:lossless?d*176400*(fm==='flac'?.6:1):d*parseInt(br)*125};
+  let br=o.br==='orig'?ob+'k':o.br;
+  if(o.target&&!lossless&&isFinite(dEff))br=Math.max(32,Math.min(320,Math.floor(o.target*8/dEff/1000*.97)))+'k';
+  if(o.fmt==='orig'&&o.br==='orig'&&known&&!o.target)
+    return(o.clean||trim)?{ext:fm,pre,args:['-vn',...(o.clean?CLEAN:[]),...dur,'-c','copy'],size:fin&&isFinite(dEff)?f.size*dEff/d:f.size}:null;
+  const COD={mp3:'libmp3lame',m4a:'aac',aac:'aac',ogg:'libvorbis',opus:'libopus',flac:'flac',wav:'pcm_s16le',aiff:'pcm_s16be'};
+  return{ext:fm,pre,args:['-vn',...(o.clean?CLEAN:[]),...dur,'-c:a',COD[fm],...(lossless?[]:['-b:a',br])],
+    size:lossless?dEff*176400*(fm==='flac'?.6:1):dEff*parseInt(br)*125};
 }
 function planVid(f,m,o){
   const e0=ext(f.name),CT=['mp4','mov','m4v','mkv','webm'],ISO=['mp4','mov','m4v'];
   const cx=o.fmt==='orig'?(CT.includes(e0)?e0:'mp4'):(o.fmt==='h265'?'mp4':o.fmt);
   const kind=o.fmt==='orig'?(cx==='webm'?'webm':'h264'):(['mp4','mov','mkv'].includes(o.fmt)?'h264':o.fmt);
-  const fx=cx==='m4v'?['-f','mp4']:[],dim=()=>{const th=o.h?Math.min(o.h,m.h):m.h;return[m.w*th/m.h,th]};
-  const ok=m&&isFinite(m.d)&&m.h;
+  const fx=cx==='m4v'?['-f','mp4']:[],ok=m&&isFinite(m.d)&&m.h,d=ok?m.d:NaN;
+  const {dEff,trim,pre,dur}=trimInfo(o,d),th0=ok?(o.h?Math.min(o.h,m.h):m.h):0;
   if(kind==='gif'){
     const sc=o.h?'scale=-2:min('+o.h+'\\,ih):flags=lanczos':'scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos';
-    let size=null;if(ok){const [w,h]=dim();size=m.d*12*w*h*.35}
-    return{ext:'gif',args:['-an',...(o.clean?CLEAN:[]),'-vf','fps=12,'+sc+',split[a][b];[a]palettegen[p];[b][p]paletteuse','-loop','0'],size};
+    return{ext:'gif',pre,args:['-an',...(o.clean?CLEAN:[]),...dur,'-vf','fps=12,'+sc+',split[a][b];[a]palettegen[p];[b][p]paletteuse','-loop','0'],
+      size:ok&&isFinite(dEff)?dEff*12*(m.w*th0/m.h)*th0*.35:null};
   }
-  const copy=o.q==='orig'&&!o.h&&!['h265','avi'].includes(kind)&&(cx===e0||(kind==='h264'&&ISO.includes(e0)));
-  if(copy)return o.clean?{ext:cx,args:[...CLEAN,'-c','copy',...fx],size:f.size}:null;
+  const copy=o.q==='orig'&&!o.h&&!o.target&&!['h265','avi'].includes(kind)&&(cx===e0||(kind==='h264'&&ISO.includes(e0)));
+  if(copy)return(o.clean||trim)?{ext:cx,pre,args:[...(o.clean?CLEAN:[]),...dur,'-c','copy',...fx],size:ok&&isFinite(dEff)?f.size*dEff/d:f.size}:null;
+  let vk=0,th=th0;
+  if(o.target&&isFinite(dEff)){
+    vk=Math.max(60,Math.floor(o.target*8/dEff/1000*.92)-128);
+    if(kind==='avi')vk=Math.max(60,Math.floor(vk*.7));else if(kind==='webm')vk=Math.max(60,Math.floor(vk*.9));
+    if(ok){const need=Math.sqrt(vk*1000/(30*.06*(m.w/m.h)));if(need<th)th=Math.max(144,Math.round(need/2)*2)}
+  }
   const crf=o.q==='orig'?20:+o.q;
-  const vf=o.h?'scale=-2:min('+o.h+'\\,ih)':'scale=trunc(iw/2)*2:trunc(ih/2)*2';
+  const vf=(vk&&ok&&th<th0)?'scale=-2:'+th:(o.h?'scale=-2:min('+o.h+'\\,ih)':'scale=trunc(iw/2)*2:trunc(ih/2)*2');
+  const abr=vk?['-b:v',vk+'k','-maxrate',Math.round(vk*1.6)+'k','-bufsize',Math.round(vk*2)+'k']:null;
   const aac=['-c:a','aac','-b:a','128k'],fs=['-movflags','+faststart'];
   const vc={
-    h264:['-c:v','libx264','-preset','veryfast','-crf',''+crf,...aac,...(cx==='mkv'?[]:fs)],
-    h265:['-c:v','libx265','-preset','superfast','-crf',''+(crf+4),'-tag:v','hvc1',...aac,...fs],
-    webm:['-c:v','libvpx','-crf',''+(crf+6),'-b:v','3M','-deadline','realtime','-cpu-used','8','-c:a','libopus','-b:a','128k'],
-    avi:['-c:v','mpeg4','-q:v',''+Math.round((crf-14)/2),'-vtag','xvid','-c:a','libmp3lame','-b:a','128k']
+    h264:['-c:v','libx264','-preset','veryfast',...(abr||['-crf',''+crf]),...aac,...(cx==='mkv'?[]:fs)],
+    h265:['-c:v','libx265','-preset','superfast',...(abr||['-crf',''+(crf+4)]),'-tag:v','hvc1',...aac,...fs],
+    webm:['-c:v','libvpx',...(vk?['-b:v',vk+'k']:['-crf',''+(crf+6),'-b:v','3M']),'-deadline','realtime','-cpu-used','8','-c:a','libopus','-b:a','128k'],
+    avi:['-c:v','mpeg4',...(vk?['-b:v',vk+'k']:['-q:v',''+Math.round((crf-14)/2)]),'-vtag','xvid','-c:a','libmp3lame','-b:a','128k']
   }[kind];
   let size=null;
-  if(ok){const [w,h]=dim();size=m.d*(w*h*30*0.11*Math.pow(2,(20-crf)/6)/8*{h264:1,h265:.7,webm:1.1,avi:1.8}[kind]+16000)}
-  return{ext:cx,args:[...(o.clean?CLEAN:[]),'-vf',vf,...vc,'-pix_fmt','yuv420p',...fx],size};
+  if(ok&&isFinite(dEff))size=vk?dEff*(vk+128)*125:dEff*((m.w*th/m.h)*th*30*.11*Math.pow(2,(20-crf)/6)/8*{h264:1,h265:.7,webm:1.1,avi:1.8}[kind]+16000);
+  return{ext:cx,pre,args:[...(o.clean?CLEAN:[]),...dur,'-vf',vf,...vc,'-pix_fmt','yuv420p',...fx],size};
 }
 const PLAN={aud:(f,m,c)=>planAud(f,m?m.d:NaN,audO(c)),vid:(f,m,c)=>planVid(f,m,vidO(c))};
 for(const id of['aud','vid'])EST[id]=async(fs,c)=>{
+  const O=id==='aud'?audO(c):vidO(c);
+  if(Number.isNaN(O.ss)||Number.isNaN(O.to)||(O.ss!=null&&O.to!=null&&O.ss>=O.to))return null;
   let i=0,o=0;
   for(const f of fs){
     const m=await meta(f);if(!m||!isFinite(m.d))return null;
-    const p=PLAN[id](f,m,c);if(!p)return'none';if(p.size==null)return null;
+    const p=PLAN[id](f,m,c);if(!p)return'none';if(p.size==null||!isFinite(p.size))return null;
     i+=f.size;o+=p.size;
   }
   return{i,o};
 };
-for(const id of['aud','vid'])$('.go',S(id)).onclick=async()=>{
-  const files=F[id];if(!files.length)return;
-  const b=reset(id),btn=$('.go',S(id));btn.disabled=true;
-  let lock;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
-  const c=cl(id),sfx=c?'_clean':'_opt';
+for(const id of['aud','vid'])$('.go',S(id)).onclick=()=>job(id,async(b,files)=>{
+  const c=cl(id),sfx=c?'_clean':'_opt',O=id==='aud'?audO(c):vidO(c);
+  if(Number.isNaN(O.ss)||Number.isNaN(O.to))throw new Error('temps invalide (ex : 1:30)');
+  if(O.ss!=null&&O.to!=null&&O.ss>=O.to)throw new Error('la fin doit être après le début');
   for(let i=0;i<files.length;i++){
+    if(ABORT[id])break;
     const file=files[i],inN='in.'+(ext(file.name)||'bin'),label=t('Fichier')+' '+(i+1)+'/'+files.length+' : '+file.name;
     let outN='';
     try{
@@ -603,14 +954,137 @@ for(const id of['aud','vid'])$('.go',S(id)).onclick=async()=>{
       busy(id,{label});await tick();
       await f.writeFile(inN,new Uint8Array(await file.arrayBuffer()));
       t0=Date.now();onP=p=>{if(p>=0&&p<=1)busy(id,{label,p,eta:etaTxt(p)})};
-      if(await f.exec(['-i',inN,...pl.args,outN])!==0)throw new Error('conversion échouée');
+      if(await f.exec([...pl.pre,'-i',inN,...pl.args,outN])!==0)throw new Error('conversion échouée');
       row(b,base(file.name)+sfx+'.'+pl.ext,file.size,new Blob([await f.readFile(outN)],{type:MIME[pl.ext]}));
-    }catch(e){fail(b,file.name,e.message||'conversion impossible')}
+    }catch(e){if(ABORT[id])break;fail(b,file.name,e.message||'conversion impossible')}
     finally{if(ff)for(const n of[inN,outN])try{await ff.deleteFile(n)}catch(e){}}
   }
-  busy(id,null);btn.disabled=false;lock&&lock.release();
-};
+});
 
+/* ---------- OCR ---------- */
+$('.go',S('ocr')).onclick=()=>job('ocr',async(b,files)=>{
+  const lang=$('#olang').value,wantPdf=$('#oout').value==='pdf';
+  busy('ocr',{label:t('Chargement du moteur OCR…'),note:t('Une seule fois, puis disponible hors-ligne.')});
+  await need('lib/tesseract/tesseract.min.js');
+  if(files.some(isPdf)){await need('lib/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js'}
+  const docs=new Map();let N=0;
+  for(const f of files){
+    if(isPdf(f)){const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;docs.set(f,d);N+=d.numPages}else N++;
+  }
+  let done=0,lbl='';
+  const w=OCRW=await Tesseract.createWorker(lang,1,{workerPath:abs('lib/tesseract/worker.min.js'),corePath:abs('lib/tesseract/'),langPath:abs('lib/tesseract/lang'),
+    workerBlobURL:false,cacheMethod:'none',
+    logger:m=>{if(m.status==='recognizing text'&&typeof m.progress==='number'){const p=Math.min(1,(done+m.progress)/N);busy('ocr',{label:lbl,p,eta:etaTxt(p)})}}});
+  t0=Date.now();
+  for(const [k,f] of files.entries()){
+    if(ABORT.ocr)break;
+    const texts=[],pdfs=[];
+    try{
+      const n=isPdf(f)?docs.get(f).numPages:1;
+      for(let i=1;i<=n;i++){
+        if(ABORT.ocr)break;
+        lbl=t('Fichier')+' '+(k+1)+'/'+files.length+' : '+f.name+(n>1?' ('+t('page')+' '+i+'/'+n+')':'');
+        busy('ocr',{label:lbl,p:done/N});await tick();
+        let cv;
+        if(isPdf(f)){
+          const pg=await docs.get(f).getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,1800/v0.width)});
+          cv=mkC(Math.ceil(v.width),Math.ceil(v.height));const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+          await pg.render({canvasContext:x,viewport:v}).promise;
+        }else{
+          const bm=await bmpOf(f);cv=mkC(bm.width,bm.height);cv.getContext('2d').drawImage(bm,0,0);bm.close&&bm.close();
+        }
+        const r=await w.recognize(cv,{},{text:true,pdf:wantPdf});
+        texts.push(r.data.text||'');if(wantPdf)pdfs.push(new Uint8Array(r.data.pdf));
+        done++;
+      }
+      if(ABORT.ocr)break;
+      if(wantPdf){
+        const o=await PDFLib.PDFDocument.create({updateMetadata:false});
+        for(const bytes of pdfs){const s=await PDFLib.PDFDocument.load(bytes);(await o.copyPages(s,s.getPageIndices())).forEach(p=>o.addPage(p))}
+        row(b,base(f.name)+'_ocr.pdf',f.size,new Blob([await o.save()],{type:'application/pdf'}));
+      }else{
+        const txt=texts.join('\n\n').trim(),blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),name=base(f.name)+'.txt';
+        const r=document.createElement('div');r.className='res col';RES.ocr.push({name,blob});
+        const d=document.createElement('div');d.textContent=name;const s=document.createElement('small');s.textContent=txt.length+' '+t('caractères');d.appendChild(s);
+        const bt=document.createElement('div');bt.className='btns';
+        const cp=document.createElement('button');cp.className='ghost';cp.textContent=t('Copier');
+        cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt)}catch(e){ta.select();document.execCommand('copy')}cp.textContent=t('Copié');setTimeout(()=>cp.textContent=t('Copier'),1500)};
+        const sv=document.createElement('button');sv.innerHTML=svg('dl')+'<span>'+t(ios?'Enregistrer':'Télécharger')+'</span>';sv.onclick=()=>out(name,blob);
+        bt.append(cp,sv);r.append(d,bt);
+        const ta=document.createElement('textarea');ta.className='ocr';ta.readOnly=true;ta.value=txt||t('Aucun texte détecté.');r.appendChild(ta);
+        b.appendChild(r);
+      }
+    }catch(e){if(ABORT.ocr)break;fail(b,f.name,e.message||'lecture impossible')}
+  }
+  try{await w.terminate()}catch(e){}OCRW=null;
+});
+
+/* ---------- Inspecteur de métadonnées ---------- */
+const SENS=/gps|location|position|latitude|longitude|serial|série|owner|author|auteur|artist|creator|créateur|make|model|appareil|device|software|logiciel|producer|producteur|encoder|objectif|lens/i;
+async function exifRows(f){
+  const dv=new DataView(await f.slice(0,262144).arrayBuffer());
+  if(dv.byteLength<4||dv.getUint16(0)!==0xFFD8)return null;
+  let o=2,tf=-1;
+  while(o+4<dv.byteLength){const m=dv.getUint16(o),l=dv.getUint16(o+2);if(m===0xFFE1&&dv.getUint32(o+4)===0x45786966){tf=o+10;break}if((m&0xFF00)!==0xFF00||m===0xFFDA)break;o+=2+l}
+  if(tf<0)return[];
+  const le=dv.getUint16(tf)===0x4949,u16=p=>dv.getUint16(p,le),u32=p=>dv.getUint32(p,le),SZ={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+  const val=e=>{
+    const ty=u16(e+2),n=u32(e+4),sz=(SZ[ty]||1)*n,p=sz>4?tf+u32(e+8):e+8;
+    if(ty===2){let s='';for(let i=0;i<n-1&&p+i<dv.byteLength;i++)s+=String.fromCharCode(dv.getUint8(p+i));return s.trim()}
+    if(ty===3)return u16(p);if(ty===4)return u32(p);
+    if(ty===5){const r=[];for(let i=0;i<n;i++){const a=u32(p+i*8),b=u32(p+i*8+4);r.push(b?a/b:0)}return r}
+    return null;
+  };
+  const ifd=off=>{const m={};try{const p=tf+off,n=u16(p);for(let i=0;i<n;i++){const e=p+2+i*12;m[u16(e)]=val(e)}}catch(x){}return m};
+  const a=ifd(u32(tf+4)),ex=a[0x8769]?ifd(a[0x8769]):{},gp=a[0x8825]?ifd(a[0x8825]):{},R=[];
+  const add=(k,v,s)=>{if(v!==undefined&&v!==null&&v!=='')R.push([k,v,s])};
+  add('Appareil',[a[0x10F],a[0x110]].filter(Boolean).join(' '),1);add('Logiciel',a[0x131],1);add('Auteur',a[0x13B],1);add('Copyright',a[0x8298]);
+  add('Date de prise de vue',ex[0x9003]||a[0x132]);add('Objectif',ex[0xA434],1);add('N° de série',ex[0xA431]||ex[0xA435],1);
+  if(gp[2]&&gp[4]){const dec=(r,ref)=>{const d=r[0]+r[1]/60+r[2]/3600;return ref==='S'||ref==='W'?-d:d};add('Position GPS',dec(gp[2],gp[1]).toFixed(5)+', '+dec(gp[4],gp[3]).toFixed(5),1)}
+  if(gp[6]!=null)add('Altitude',Math.round(gp[6])+' m',1);
+  return R;
+}
+async function readMeta(id,f){
+  if(isPdf(f)){
+    const d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{updateMetadata:false}),dt=x=>x?x.toISOString().slice(0,10):'',R=[],add=(k,v,s)=>{if(v)R.push([k,v,s])};
+    add('Titre',d.getTitle());add('Auteur',d.getAuthor(),1);add('Sujet',d.getSubject());add('Mots-clés',d.getKeywords());
+    add('Créateur',d.getCreator(),1);add('Producteur',d.getProducer(),1);add('Création',dt(d.getCreationDate()));add('Modification',dt(d.getModificationDate()));
+    if(d.catalog.has(PDFLib.PDFName.of('Metadata')))add('XMP',t('présent'));
+    return R;
+  }
+  if(isVid(f)||f.type.startsWith('audio')||/^(mp3|m4a|aac|wav|flac|ogg|opus|aiff?)$/.test(ext(f.name))){
+    if(f.size>300e6)throw new Error('fichier trop volumineux pour l’inspection');
+    if(RUN)throw new Error('un autre traitement est en cours');
+    const sid=id==='ocr'?'img':id,m=await getFF(sid),inN='in.'+(ext(f.name)||'bin');
+    try{
+      await m.writeFile(inN,new Uint8Array(await f.arrayBuffer()));
+      if(await m.exec(['-i',inN,'-f','ffmetadata','meta.txt'])!==0)throw new Error('lecture impossible');
+      const txt=new TextDecoder().decode(await m.readFile('meta.txt')),R=[],seen=new Set();
+      for(const ln of txt.split('\n')){
+        const i=ln.indexOf('=');if(i<1||ln[0]===';')continue;
+        const k=ln.slice(0,i),v=ln.slice(i+1).replace(/\\(.)/g,'$1');
+        if(/^(major_brand|minor_version|compatible_brands|handler_name|vendor_id|language|encoder)$/i.test(k)&&k.toLowerCase()!=='encoder'||!v||seen.has(k+v))continue;
+        seen.add(k+v);R.push([k.replace('com.apple.quicktime.',''),v,SENS.test(k)?1:0]);
+      }
+      return R;
+    }finally{try{await m.deleteFile(inN);await m.deleteFile('meta.txt')}catch(e){}busy(sid,null)}
+  }
+  return exifRows(f);
+}
+async function inspect(id,f,box){
+  let R;
+  try{R=await readMeta(id,f)}catch(e){box.textContent=t(e.message||'lecture impossible');return}
+  box.textContent='';
+  if(R===null){box.textContent=t('Format non analysé.');return}
+  if(!R.length){box.textContent=t('Aucune métadonnée trouvée.');return}
+  const n=R.filter(r=>r[2]).length,p=document.createElement('p');
+  p.textContent=n?(L==='en'?n+' sensitive item'+(n>1?'s':'')+' found':n+' donnée'+(n>1?'s':'')+' sensible'+(n>1?'s':'')+' trouvée'+(n>1?'s':'')):t('Aucune donnée sensible');
+  const tb=document.createElement('table');
+  for(const [k,v,s] of R){const tr=tb.insertRow();if(s)tr.className='sens';tr.insertCell().textContent=t(k);tr.insertCell().textContent=v}
+  box.append(p,tb);
+}
+
+/* ---------- langue ---------- */
 function tr(){
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   for(let n;n=w.nextNode();){
@@ -618,26 +1092,27 @@ function tr(){
     if(n.__fr===undefined){const k=n.nodeValue.trim();if(!k||!(k in EN))continue;n.__fr=n.nodeValue}
     const k=n.__fr.trim();n.nodeValue=L==='en'?n.__fr.replace(k,EN[k]):n.__fr;
   }
-  document.querySelectorAll('[data-h],[placeholder],[aria-label]').forEach(el=>{
+  document.querySelectorAll('[data-h],[data-b],[placeholder],[aria-label]').forEach(el=>{
     el.__fr=el.__fr||{};
-    for(const a of['data-h','placeholder','aria-label']){
+    for(const a of['data-h','data-b','placeholder','aria-label']){
       if(!el.hasAttribute(a))continue;
       if(el.__fr[a]===undefined)el.__fr[a]=el.getAttribute(a);
       el.setAttribute(a,t(el.__fr[a]));
     }
   });
-  document.querySelectorAll('select[data-hint]').forEach(updHint);qHint();
+  document.querySelectorAll('select[data-hint]').forEach(updHint);qHint();updGo();
 }
 function setLang(l,store){
   L=l;document.documentElement.lang=l;
   if(store)try{localStorage.setItem('ftb-lang',l)}catch(e){}
   tr();document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  if(store)for(const id in F)schedule(id);
+  if(store){for(const id in F)schedule(id);if($('#pact').value==='edit'&&PG.pages.length)renderPg()}
 }
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
 setLang(L,false);
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 </script>
 </body>
 </html>
