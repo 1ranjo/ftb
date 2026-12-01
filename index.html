@@ -151,6 +151,16 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 .dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--card);border:2.5px solid var(--ac);cursor:grab}
 .dual input:disabled::-webkit-slider-thumb{opacity:.4}.dual input:disabled::-moz-range-thumb{opacity:.4}
 .dl{margin:2px 0 0}
+
+.fl .tg{display:inline-flex;align-items:center;gap:3px;color:var(--ac);font-weight:600;font-size:12px;white-space:nowrap}
+.fl .tg:empty{display:none}
+.fl .tg .ic{width:13px;height:13px}
+
+.why{margin:5px 0 0;font-size:13px;color:var(--wtx);background:var(--wbg);border-radius:8px;padding:5px 10px}
+.off{opacity:.45}
+select:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+.info{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--ac);font-size:13px;font-weight:600}
+.go:disabled{cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -160,6 +170,11 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 <div class="tabs"></div>
 
 <section id="img" class="on" data-accept="image/*,.heic,.heif">
+<label>Traitement</label>
+<select id="imd" data-hint>
+<option value="clean" data-h="Retire les métadonnées sans toucher à l’image : aucune perte de qualité (JPEG, PNG, WebP).">Nettoyer seulement (sans recompresser)</option>
+<option value="compress" data-h="Choisis le format, la qualité et la taille.">Compresser / convertir</option></select><p class="hint"></p>
+<div id="iopts">
 <label>Format de sortie</label>
 <select id="ifmt" data-hint>
 <option value="orig" data-h="Garde le format d’origine.">Format original</option>
@@ -177,6 +192,7 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 <option value="800" data-h="Miniature / web. Détails fins perdus.">800 px</option></select><p class="hint"></p>
 <label>Taille cible par fichier</label><div class="unit"><input type="number" id="itg" min="1" step="any" inputmode="decimal" placeholder="ex : 500"><select id="itgu"><option value="ko" selected>Ko</option><option value="mo">Mo</option></select></div>
 <p class="note">Facultatif. Remplace le réglage de qualité.</p>
+<p class="why" id="igif" hidden>GIF conservé en GIF : rotation, recadrage, dimensions exactes et taille cible ignorés pour ces fichiers.</p>
 <details class="adv"><summary>Rotation, recadrage, dimensions</summary>
 <label>Rotation</label>
 <select id="irot"><option value="0">Aucune</option><option value="90">90° vers la droite</option><option value="180">180°</option><option value="270">90° vers la gauche</option></select>
@@ -190,6 +206,7 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 <option value="fill" data-h="Remplit la taille exacte, le surplus est recadré au centre.">Remplir</option>
 <option value="stretch" data-h="Déforme l’image pour atteindre la taille exacte.">Étirer</option></select><p class="hint"></p>
 </details>
+</div>
 </section>
 
 <section id="pdf" data-accept="application/pdf">
@@ -221,8 +238,8 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 </div>
 <label>Compression des images</label>
 <select id="pcomp" data-hint>
-<option value="0" data-h="Aucune recompression.">Aucune</option>
-<option value="1" data-h="Qualité 80 %, 2000 px max. Perte quasi invisible." selected>Légère</option>
+<option value="0" data-h="Aucune recompression." selected>Aucune (sans recompresser)</option>
+<option value="1" data-h="Qualité 80 %, 2000 px max. Perte quasi invisible.">Légère</option>
 <option value="2" data-h="Qualité 65 %, 1600 px max. Bon pour lire à l’écran.">Moyenne</option>
 <option value="3" data-h="Qualité 50 %, 1200 px max. Le plus petit, images dégradées.">Forte</option></select><p class="hint"></p>
 <label>Taille cible par fichier</label><div class="unit"><input type="number" id="ptg" min="1" step="any" inputmode="decimal" placeholder="ex : 2000"><select id="ptgu"><option value="ko" selected>Ko</option><option value="mo">Mo</option></select></div>
@@ -231,6 +248,11 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 </section>
 
 <section id="aud" data-accept="audio/*,video/*">
+<label>Traitement</label>
+<select id="amd" data-hint>
+<option value="clean" data-h="Retire les métadonnées sans toucher au son : copie sans recompression.">Nettoyer seulement (sans recompresser)</option>
+<option value="compress" data-h="Choisis le format, la qualité et la taille.">Compresser / convertir</option></select><p class="hint"></p>
+<div id="aopts">
 <label>Format de sortie</label>
 <select id="afmt" data-hint>
 <option value="orig" data-h="Garde le format d’origine.">Format original</option>
@@ -251,15 +273,23 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 <option value="256k" data-h="Très haute qualité, fichier plus lourd.">256 kb/s</option></select><p class="hint"></p>
 <label>Taille cible par fichier</label><div class="unit"><input type="number" id="atg" min="1" step="any" inputmode="decimal" placeholder="ex : 3000"><select id="atgu"><option value="ko" selected>Ko</option><option value="mo">Mo</option></select></div>
 <p class="note">Facultatif. Remplace le réglage de débit.</p>
+</div>
 <details class="adv"><summary>Couper (début et fin)</summary>
+<div class="tsel" hidden><label>Fichier à couper</label><select class="tf"></select></div>
 <div class="dual" id="adual"><div class="trk"><i></i></div><input type="range" class="r1" min="0" max="100" step="0.1" value="0" disabled><input type="range" class="r2" min="0" max="100" step="0.1" value="100" disabled></div>
 <p class="note dl"></p>
 <div class="row2"><div><label>Début</label><input type="text" id="ass" inputmode="decimal" placeholder="0:00"></div><div><label>Fin</label><input type="text" id="ato" inputmode="decimal" placeholder="fin"></div></div>
+<button type="button" class="cx tall" hidden>Appliquer à tous</button>
 <p class="note">Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.</p>
 </details>
 </section>
 
 <section id="vid" data-accept="video/*">
+<label>Traitement</label>
+<select id="vmd" data-hint>
+<option value="clean" data-h="Retire les métadonnées sans toucher à la vidéo : copie sans recompression.">Nettoyer seulement (sans recompresser)</option>
+<option value="compress" data-h="Choisis le format, la qualité et la taille.">Compresser / convertir</option></select><p class="hint"></p>
+<div id="vopts">
 <label>Format de sortie</label>
 <select id="vfmt" data-hint>
 <option value="orig" data-h="Garde le format d’origine.">Format original</option>
@@ -284,10 +314,13 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 <option value="480" data-h="Définition réduite : correct sur téléphone, texte et détails flous.">480p</option></select><p class="hint"></p>
 <label>Taille cible par fichier</label><div class="unit"><input type="number" id="vtg" min="1" step="any" inputmode="decimal" placeholder="ex : 20000"><select id="vtgu"><option value="ko" selected>Ko</option><option value="mo">Mo</option></select></div>
 <p class="note">Facultatif. Remplace la qualité (la résolution baisse si besoin).</p>
+</div>
 <details class="adv"><summary>Couper (début et fin)</summary>
+<div class="tsel" hidden><label>Fichier à couper</label><select class="tf"></select></div>
 <div class="dual" id="vdual"><div class="trk"><i></i></div><input type="range" class="r1" min="0" max="100" step="0.1" value="0" disabled><input type="range" class="r2" min="0" max="100" step="0.1" value="100" disabled></div>
 <p class="note dl"></p>
 <div class="row2"><div><label>Début</label><input type="text" id="vss" inputmode="decimal" placeholder="0:00"></div><div><label>Fin</label><input type="text" id="vto" inputmode="decimal" placeholder="fin"></div></div>
+<button type="button" class="cx tall" hidden>Appliquer à tous</button>
 <p class="note">Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.</p>
 </details>
 <p class="note">Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé.</p>
@@ -306,7 +339,7 @@ textarea.ocr{width:100%;min-height:120px;margin-top:8px;padding:10px;border-radi
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 let L=(()=>{try{const v=localStorage.getItem('ftb-lang');if(v)return v}catch(e){}return /^fr/i.test(navigator.language||'')?'fr':'en'})();
-const EN={"100 % gratuit. 0 fichier collecté ou stocké. 0 traceur. 0 compte.": "100% free. 0 files collected or stored. 0 trackers. 0 accounts.", "À vie": "Forever", "Vidéo": "Video", "Format de sortie": "Output format", "Format original": "Original format", "Garde le format d’origine.": "Keeps the original format.", "Idéal pour les photos. Pas de transparence.": "Ideal for photos. No transparency.", "Environ 25 % plus léger que le JPEG.": "About 25% lighter than JPEG.", "Sans perte. La qualité n’a aucun effet, seule la taille max réduit le poids.": "Lossless. Quality has no effect; only the max size reduces the weight.", "Qualité :": "Quality:", "Taille max (plus grand côté)": "Max size (longest side)", "Originale": "Original", "Garde la définition d’origine.": "Keeps the original resolution.", "Très net, même imprimé en grand.": "Very sharp, even printed large.", "Net sur tout écran. Bon choix par défaut.": "Sharp on any screen. Good default.", "Correct pour écran et messagerie, détails fins perdus.": "Fine for screens and messaging; fine detail is lost.", "Miniature / web. Détails fins perdus.": "Thumbnail / web. Fine detail is lost.", "Forte compression : artefacts visibles.": "Heavy compression: visible artifacts.", "Bon compromis taille / qualité.": "Good size / quality balance.", "Quasi sans perte, fichier plus lourd.": "Nearly lossless, larger file.", "Traiter chaque fichier": "Process each file", "Fusionner": "Merge", "Extraire des pages": "Extract pages", "Traite chaque PDF séparément.": "Processes each PDF separately.", "Un seul PDF. Glisse les poignées pour changer l’ordre.": "A single PDF. Drag the handles to change the order.", "Garde seulement les pages indiquées.": "Keeps only the pages you list.", "Pages (ex : 1-3,5)": "Pages (e.g. 1-3,5)", "Compression des images": "Image compression", "Aucune": "None", "Légère": "Light", "Moyenne": "Medium", "Forte": "Strong", "Aucune recompression.": "No recompression.", "Qualité 80 %, 2000 px max. Perte quasi invisible.": "Quality 80%, 2000 px max. Loss almost invisible.", "Qualité 65 %, 1600 px max. Bon pour lire à l’écran.": "Quality 65%, 1600 px max. Good for on-screen reading.", "Qualité 50 %, 1200 px max. Le plus petit, images dégradées.": "Quality 50%, 1200 px max. Smallest file, visibly degraded images.", "Seules les images JPEG intégrées sont recompressées (photos, scans). Le texte et les vecteurs ne changent pas : un PDF sans image ne rétrécira pas.": "Only embedded JPEG images are recompressed (photos, scans). Text and vectors do not change: a PDF without images will not shrink.", "Débit": "Bitrate", "Compatible avec tout.": "Works everywhere.", "Un peu meilleur que le MP3, natif sur iPhone.": "Slightly better than MP3, native on iPhone.", "AAC brut, préfère M4A.": "Raw AAC; prefer M4A.", "Libre, bon rendu. Peu lu sur iPhone.": "Open format, good sound. Rarely played on iPhone.", "Très efficace pour la voix. Peu lu sur iPhone.": "Very efficient for voice. Rarely played on iPhone.", "Sans perte, environ 40 % plus léger que le WAV.": "Lossless, about 40% smaller than WAV.", "Sans perte, très volumineux.": "Lossless, very large.", "Sans perte, format Apple et pro.": "Lossless, Apple and pro format.", "Débit original": "Original bitrate", "Garde le débit estimé du fichier.": "Keeps the estimated bitrate of the file.", "Petit fichier. Suffisant pour voix et podcasts, musique un peu terne.": "Small file. Enough for voice and podcasts; music sounds a bit dull.", "Musique correcte pour un usage courant.": "Decent music for everyday use.", "Bonne qualité, difficile à distinguer de l’original.": "Good quality, hard to tell from the original.", "Très haute qualité, fichier plus lourd.": "Very high quality, larger file.", "Lisible partout. Meilleur choix par défaut.": "Plays everywhere. Best default.", "MP4 (H.265, plus léger)": "MP4 (H.265, lighter)", "Environ 30 % plus léger, mais très lent à calculer.": "About 30% lighter, but very slow to process.", "Format Apple (iMovie, Final Cut).": "Apple format (iMovie, Final Cut).", "Conteneur souple pour archiver. Peu lu sur iPhone.": "Flexible container for archiving. Rarely played on iPhone.", "Pour le web. Calcul lent.": "For the web. Slow to process.", "Format ancien, fichier plus lourd.": "Legacy format, larger file.", "GIF animé": "Animated GIF", "Animé, sans son, très lourd. La qualité est ignorée.": "Animated, no sound, very heavy. Quality is ignored.", "Qualité": "Quality", "Originale (sans recompression)": "Original (no recompression)", "Aucune recompression : même qualité, même poids.": "No recompression: same quality, same size.", "Poids minimal. Flou visible sur les détails fins et les mouvements rapides. Pour envoyer par message. Traitement le plus rapide.": "Smallest size. Blur on fine detail and fast motion. For sending by message. Fastest processing.", "Équilibrée": "Balanced", "Bon compromis : différence à peine visible sur un écran de téléphone. Traitement moyen.": "Good balance: barely visible difference on a phone screen. Medium processing time.", "Haute": "High", "Quasi indiscernable de l’original, gain de poids plus modeste. Traitement plus long.": "Almost indistinguishable from the original, smaller savings. Longer processing.", "Résolution max": "Max resolution", "Garde la définition d’origine (poids le plus élevé).": "Keeps the original resolution (heaviest).", "Full HD : détails nets, même sur grand écran.": "Full HD: sharp detail, even on large screens.", "HD : très bon sur téléphone et PC, environ 2× plus léger que le 1080p.": "HD: very good on phone and PC, about 2× lighter than 1080p.", "Définition réduite : correct sur téléphone, texte et détails flous.": "Reduced definition: fine on a phone, text and fine detail look soft.", "Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé.": "Processing is slow on a phone: keep the app open and the screen on.", "Glisse tes fichiers ici": "Drop your files here", "ou": "or", "Parcourir": "Browse", "Supprimer les métadonnées": "Remove metadata", "GPS, date, appareil, logiciel…": "GPS, date, device, software…", "Compresser / Nettoyer": "Compress / Clean", "Aide": "Help", "Retirer": "Remove", "Déplacer": "Move", "Mode nuit": "Night mode", "Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.": "Original format: JPEG, PNG, WebP and GIF are kept. HEIC, BMP and AVIF come out as JPEG.", "GIF : animation conservée, la qualité règle le nombre de couleurs.": "GIF: animation is kept; quality sets the number of colors.", "Un GIF converti en JPEG, PNG ou WebP perd son animation.": "A GIF converted to JPEG, PNG or WebP loses its animation.", "Garder les métadonnées : JPEG vers JPEG seulement.": "Keeping metadata: JPEG to JPEG only.", "Certains iPhone refusent le WebP.": "Some iPhones refuse WebP.", "Le poids sous le bouton est une estimation fiable.": "The size under the button is a reliable estimate.", "Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.": "Only embedded JPEG images are recompressed. Text and vectors are unchanged.", "Un PDF sans image ne rétrécit pas.": "A PDF without images will not shrink.", "Fusion : glisse les fichiers pour changer l’ordre.": "Merge: drag files to change the order.", "PDF protégés par mot de passe : non pris en charge.": "Password-protected PDFs are not supported.", "Le poids sous le bouton est calculé en simulant le traitement.": "The size under the button is computed by simulating the processing.", "Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.": "Original format: MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. A video or a rare format becomes an MP3.", "Format et débit originaux : copie sans recompression, rapide et sans perte.": "Original format and bitrate: copied without recompression, fast and lossless.", "FLAC, WAV, AIFF : sans perte, débit ignoré.": "FLAC, WAV, AIFF: lossless, bitrate ignored.", "OGG et OPUS : peu lus par défaut sur iPhone.": "OGG and OPUS: not played by default on iPhone.", "Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.": "First launch: a 32 MB engine is loaded, then it works offline.", "Le poids sous le bouton est fiable (durée × débit).": "The size under the button is reliable (duration × bitrate).", "Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.": "Original format: MP4, MOV, M4V, MKV, WebM are kept. AVI, WMV, FLV come out as MP4.", "Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.": "Original quality and resolution: copied without recompression if the output format is compatible. Otherwise recompressed in high quality.", "H.265 : environ 30 % plus léger, très lent. À faire sur PC.": "H.265: about 30% lighter, very slow. Best done on a PC.", "WebM (VP8) : calcul lent.": "WebM (VP8): slow to process.", "GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.": "GIF: 12 frames/s, no sound, very heavy. A few seconds at 480p.", "Fichiers de plus de 500 Mo : risque de plantage sur iPhone.": "Files over 500 MB: risk of crashing on iPhone.", "Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.": "The size under the button is approximate (±40%), less reliable for H.265, WebM, AVI and GIF.", "plus léger": "lighter", "plus lourd": "heavier", "restantes": "left", "Génération en cours…": "Processing…", "Cela peut prendre plusieurs minutes.": "This may take several minutes.", "Chargement du moteur (32 Mo)…": "Loading the engine (32 MB)…", "Une seule fois, puis disponible hors-ligne.": "One time only, then available offline.", "Fichier": "File", "Estimation…": "Estimating…", "Aucun changement avec ces options": "No change with these options", "Estimation indisponible": "Estimate unavailable", "estimation": "estimate", "Enregistrer": "Save", "Télécharger": "Download", "fusion": "merged", "pages hors limites": "pages out of range", "utilisé (format demandé non supporté ici)": "used (requested format not supported here)", "animation perdue (première image seulement)": "animation lost (first frame only)", "métadonnées conservées uniquement pour JPEG → JPEG (supprimées ici)": "metadata is only kept for JPEG → JPEG (removed here)", "lecture impossible": "cannot read file", "conversion GIF échouée": "GIF conversion failed", "encodage impossible": "encoding failed", "plage de pages invalide": "invalid page range", "Rien à faire": "Nothing to do", "active le nettoyage ou une compression": "enable cleaning or compression", "Erreur": "Error", "PDF illisible ou chiffré": "unreadable or encrypted PDF", "fichiers du moteur manquants": "engine files missing", "aucun changement demandé": "no change requested", "conversion échouée": "conversion failed", "conversion impossible": "conversion not possible", "HEIC : lu directement par Safari. Sur Windows, un décodeur intégré prend le relais (premier usage plus lent).": "HEIC: read directly by Safari. On Windows, a built-in decoder takes over (slower on first use).", "Taille cible : la qualité, puis la taille, s’ajustent seules pour viser ce poids par fichier.": "Target size: quality, then dimensions, adjust automatically to reach this size per file.", "Rotation, recadrage et dimensions exactes ne s’appliquent pas à un GIF conservé en GIF.": "Rotation, cropping and exact dimensions do not apply to a GIF kept as GIF.", "Le bouton « i » d’un fichier affiche ses métadonnées.": "The “i” button on a file shows its metadata.", "Plusieurs résultats : « Tout enregistrer » (ZIP sur PC, partage groupé sur iPhone).": "Several results: “Save all” (ZIP on PC, grouped share on iPhone).", "Taille cible par fichier (Mo)": "Target size per file (MB)", "Facultatif. Remplace le réglage de qualité.": "Optional. Replaces the quality setting.", "Rotation, recadrage, dimensions": "Rotation, cropping, dimensions", "90° vers la droite": "90° clockwise", "90° vers la gauche": "90° counterclockwise", "Recadrage centré": "Centered crop", "Aucun": "None", "1:1 (carré)": "1:1 (square)", "Dimensions exactes (px)": "Exact dimensions (px)", "Ajuster": "Fit", "Remplir": "Fill", "Étirer": "Stretch", "Tient dans la zone, sans déformation.": "Fits inside the box, without distortion.", "Remplit la taille exacte, le surplus est recadré au centre.": "Fills the exact size; the excess is cropped from the center.", "Déforme l’image pour atteindre la taille exacte.": "Distorts the image to reach the exact size.", "Annuler": "Cancel", "Taille cible : compresse par paliers jusqu’au poids visé, si c’est possible.": "Target size: compresses in steps until the target size is reached, if possible.", "Gérer les pages : ◀ ▶ déplacent, ↻ pivote, la corbeille supprime.": "Manage pages: ◀ ▶ move, ↻ rotates, the bin deletes.", "Filigrane : lettres, chiffres et accents seulement.": "Watermark: letters, digits and accents only.", "Signature : dessinée puis ajoutée comme image, sans valeur de signature certifiée.": "Signature: drawn then added as an image, not a certified signature.", "Gérer les pages": "Manage pages", "Filigrane et numéros": "Watermark and page numbers", "Signer": "Sign", "Filigrane (texte)": "Watermark (text)", "En diagonale": "Diagonal", "Couleur": "Color", "Gris": "Gray", "Rouge": "Red", "Bleu": "Blue", "Opacité": "Opacity", "Discrète": "Subtle", "Numéros de page": "Page numbers", "En bas au centre": "Bottom center", "En bas à droite": "Bottom right", "En bas à gauche": "Bottom left", "Ta signature": "Your signature", "Effacer": "Clear", "Dernière": "Last", "Première": "First", "Toutes": "All", "Numéro…": "Number…", "N° de page": "Page no.", "Bas à droite": "Bottom right", "Bas à gauche": "Bottom left", "Bas au centre": "Bottom center", "Au centre": "Center", "Taille": "Size", "Petite": "Small", "Grande": "Large", "Signature dessinée : elle n’a pas la valeur d’une signature électronique certifiée.": "Drawn signature: it is not a certified electronic signature.", "Facultatif. Remplace le niveau de compression.": "Optional. Replaces the compression level.", "Taille cible : le débit est calculé pour viser ce poids (ignoré pour FLAC, WAV, AIFF).": "Target size: the bitrate is calculated to reach this size (ignored for FLAC, WAV, AIFF).", "Couper : sans recompression, la coupe se cale sur le point le plus proche.": "Trim: without recompression, the cut snaps to the nearest cut point.", "Facultatif. Remplace le réglage de débit.": "Optional. Replaces the bitrate setting.", "Couper (début et fin)": "Trim (start and end)", "Début": "Start", "Fin": "End", "Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.": "Format 1:30 or 90 (seconds). Leave empty to keep everything.", "Taille cible : le débit vidéo est calculé pour viser ce poids, avec une précision d’environ 10 %. La résolution baisse si besoin.": "Target size: the video bitrate is calculated to reach this size, with about 10% accuracy. Resolution drops if needed.", "Couper : sans recompression, la coupe se cale sur l’image clé la plus proche.": "Trim: without recompression, the cut snaps to the nearest keyframe.", "Facultatif. Remplace la qualité (la résolution baisse si besoin).": "Optional. Replaces quality (resolution drops if needed).", "Images et PDF scannés. Tout reste sur ton appareil.": "Scanned images and PDFs. Everything stays on your device.", "Premier usage : moteur et langues (environ 8 Mo) à charger, puis fonctionne hors-ligne.": "First use: engine and languages (about 8 MB) are loaded, then it works offline.", "PDF recherchable : le scan garde son apparence, le texte devient sélectionnable.": "Searchable PDF: the scan keeps its look, the text becomes selectable.", "Le résultat dépend de la netteté et de l’éclairage de la photo.": "The result depends on the sharpness and lighting of the photo.", "Langue du texte": "Text language", "Français + Anglais": "French + English", "Français": "French", "Anglais": "English", "Sortie": "Output", "Texte (.txt)": "Text (.txt)", "PDF recherchable": "Searchable PDF", "Texte brut à copier ou enregistrer.": "Plain text to copy or save.", "Photo nette, bien éclairée et droite : meilleur résultat.": "Sharp, well-lit, straight photo: best result.", "Extraire le texte": "Extract text", "Le scan garde son apparence, le texte devient sélectionnable et cherchable.": "The scan keeps its look; the text becomes selectable and searchable.", "Largeur": "Width", "Hauteur": "Height", "Extraire": "Extract", "Appliquer": "Apply", "Ajouter": "Add", "Un seul PDF : réorganise, pivote ou supprime des pages.": "A single PDF: reorder, rotate or delete pages.", "Ajoute un filigrane et/ou des numéros de page.": "Adds a watermark and/or page numbers.", "Dessine ta signature et place-la sur le PDF.": "Draw your signature and place it on the PDF.", "ex : CONFIDENTIEL": "e.g. CONFIDENTIAL", "fin": "end", "ex : 2": "e.g. 2", "ex : 5": "e.g. 5", "ex : 25": "e.g. 25", "Métadonnées": "Metadata", "Lecture…": "Reading…", "Fichier volumineux": "Large file", "Tout enregistrer": "Save all", "Annulé.": "Cancelled.", "Lecture des pages…": "Reading pages…", "seul le premier fichier est utilisé": "only the first file is used", "Réinitialiser": "Reset", "Chargement du moteur OCR…": "Loading the OCR engine…", "caractères": "characters", "Copier": "Copy", "Copié": "Copied", "Aucun texte détecté.": "No text detected.", "présent": "present", "Format non analysé.": "Format not analyzed.", "Aucune métadonnée trouvée.": "No metadata found.", "Aucune donnée sensible": "No sensitive data", "dimensions trop grandes": "dimensions too large", "caractères non pris en charge (lettres, chiffres, accents)": "unsupported characters (letters, digits, accents)", "annulé": "cancelled", "rien à ajouter": "nothing to add", "dessine d’abord ta signature": "draw your signature first", "aucune page": "no pages", "temps invalide (ex : 1:30)": "invalid time (e.g. 1:30)", "la fin doit être après le début": "the end must be after the start", "fichier trop volumineux pour l’inspection": "file too large to inspect", "un autre traitement est en cours": "another job is already running", "risque de plantage sur iPhone. Garde l’écran allumé.": "risk of crashing on iPhone. Keep the screen on.", "le traitement peut être très long.": "processing may take very long.", "Appareil": "Device", "Logiciel": "Software", "Auteur": "Author", "Date de prise de vue": "Date taken", "Objectif": "Lens", "N° de série": "Serial no.", "Position GPS": "GPS position", "Titre": "Title", "Sujet": "Subject", "Mots-clés": "Keywords", "Créateur": "Creator", "Producteur": "Producer", "Création": "Created", "Modification": "Modified", "Taille cible par fichier": "Target size per file", "Ko": "KB", "Mo": "MB", "ex : 500": "e.g. 500", "ex : 2000": "e.g. 2000", "ex : 3000": "e.g. 3000", "ex : 20000": "e.g. 20000", "Durée conservée :": "Kept length:", "Couper : le curseur et les champs suivent le premier fichier de la liste.": "Trim: the slider and fields follow the first file in the list.", "Fichiers de plus de 300 Mo : risque de plantage sur iPhone, traitement très long sur PC.": "Files over 300 MB: risk of crashing on iPhone, very long processing on PC.", "Artiste": "Artist", "Compositeur": "Composer", "Commentaire": "Comment", "Fabricant": "Manufacturer", "Modèle": "Model", "Date de création": "Creation date", "Durée": "Duration", "Résolution": "Resolution", "Encodé par": "Encoded by", "Analyser en détail (charge le moteur)": "Analyze in detail (loads the engine)"};
+const EN={"100 % gratuit. 0 fichier collecté ou stocké. 0 traceur. 0 compte.": "100% free. 0 files collected or stored. 0 trackers. 0 accounts.", "À vie": "Forever", "Vidéo": "Video", "Format de sortie": "Output format", "Format original": "Original format", "Garde le format d’origine.": "Keeps the original format.", "Idéal pour les photos. Pas de transparence.": "Ideal for photos. No transparency.", "Environ 25 % plus léger que le JPEG.": "About 25% lighter than JPEG.", "Sans perte. La qualité n’a aucun effet, seule la taille max réduit le poids.": "Lossless. Quality has no effect; only the max size reduces the weight.", "Qualité :": "Quality:", "Taille max (plus grand côté)": "Max size (longest side)", "Originale": "Original", "Garde la définition d’origine.": "Keeps the original resolution.", "Très net, même imprimé en grand.": "Very sharp, even printed large.", "Net sur tout écran. Bon choix par défaut.": "Sharp on any screen. Good default.", "Correct pour écran et messagerie, détails fins perdus.": "Fine for screens and messaging; fine detail is lost.", "Miniature / web. Détails fins perdus.": "Thumbnail / web. Fine detail is lost.", "Forte compression : artefacts visibles.": "Heavy compression: visible artifacts.", "Bon compromis taille / qualité.": "Good size / quality balance.", "Quasi sans perte, fichier plus lourd.": "Nearly lossless, larger file.", "Traiter chaque fichier": "Process each file", "Fusionner": "Merge", "Extraire des pages": "Extract pages", "Traite chaque PDF séparément.": "Processes each PDF separately.", "Un seul PDF. Glisse les poignées pour changer l’ordre.": "A single PDF. Drag the handles to change the order.", "Garde seulement les pages indiquées.": "Keeps only the pages you list.", "Pages (ex : 1-3,5)": "Pages (e.g. 1-3,5)", "Compression des images": "Image compression", "Aucune": "None", "Légère": "Light", "Moyenne": "Medium", "Forte": "Strong", "Aucune recompression.": "No recompression.", "Qualité 80 %, 2000 px max. Perte quasi invisible.": "Quality 80%, 2000 px max. Loss almost invisible.", "Qualité 65 %, 1600 px max. Bon pour lire à l’écran.": "Quality 65%, 1600 px max. Good for on-screen reading.", "Qualité 50 %, 1200 px max. Le plus petit, images dégradées.": "Quality 50%, 1200 px max. Smallest file, visibly degraded images.", "Seules les images JPEG intégrées sont recompressées (photos, scans). Le texte et les vecteurs ne changent pas : un PDF sans image ne rétrécira pas.": "Only embedded JPEG images are recompressed (photos, scans). Text and vectors do not change: a PDF without images will not shrink.", "Débit": "Bitrate", "Compatible avec tout.": "Works everywhere.", "Un peu meilleur que le MP3, natif sur iPhone.": "Slightly better than MP3, native on iPhone.", "AAC brut, préfère M4A.": "Raw AAC; prefer M4A.", "Libre, bon rendu. Peu lu sur iPhone.": "Open format, good sound. Rarely played on iPhone.", "Très efficace pour la voix. Peu lu sur iPhone.": "Very efficient for voice. Rarely played on iPhone.", "Sans perte, environ 40 % plus léger que le WAV.": "Lossless, about 40% smaller than WAV.", "Sans perte, très volumineux.": "Lossless, very large.", "Sans perte, format Apple et pro.": "Lossless, Apple and pro format.", "Débit original": "Original bitrate", "Garde le débit estimé du fichier.": "Keeps the estimated bitrate of the file.", "Petit fichier. Suffisant pour voix et podcasts, musique un peu terne.": "Small file. Enough for voice and podcasts; music sounds a bit dull.", "Musique correcte pour un usage courant.": "Decent music for everyday use.", "Bonne qualité, difficile à distinguer de l’original.": "Good quality, hard to tell from the original.", "Très haute qualité, fichier plus lourd.": "Very high quality, larger file.", "Lisible partout. Meilleur choix par défaut.": "Plays everywhere. Best default.", "MP4 (H.265, plus léger)": "MP4 (H.265, lighter)", "Environ 30 % plus léger, mais très lent à calculer.": "About 30% lighter, but very slow to process.", "Format Apple (iMovie, Final Cut).": "Apple format (iMovie, Final Cut).", "Conteneur souple pour archiver. Peu lu sur iPhone.": "Flexible container for archiving. Rarely played on iPhone.", "Pour le web. Calcul lent.": "For the web. Slow to process.", "Format ancien, fichier plus lourd.": "Legacy format, larger file.", "GIF animé": "Animated GIF", "Animé, sans son, très lourd. La qualité est ignorée.": "Animated, no sound, very heavy. Quality is ignored.", "Qualité": "Quality", "Originale (sans recompression)": "Original (no recompression)", "Aucune recompression : même qualité, même poids.": "No recompression: same quality, same size.", "Poids minimal. Flou visible sur les détails fins et les mouvements rapides. Pour envoyer par message. Traitement le plus rapide.": "Smallest size. Blur on fine detail and fast motion. For sending by message. Fastest processing.", "Équilibrée": "Balanced", "Bon compromis : différence à peine visible sur un écran de téléphone. Traitement moyen.": "Good balance: barely visible difference on a phone screen. Medium processing time.", "Haute": "High", "Quasi indiscernable de l’original, gain de poids plus modeste. Traitement plus long.": "Almost indistinguishable from the original, smaller savings. Longer processing.", "Résolution max": "Max resolution", "Garde la définition d’origine (poids le plus élevé).": "Keeps the original resolution (heaviest).", "Full HD : détails nets, même sur grand écran.": "Full HD: sharp detail, even on large screens.", "HD : très bon sur téléphone et PC, environ 2× plus léger que le 1080p.": "HD: very good on phone and PC, about 2× lighter than 1080p.", "Définition réduite : correct sur téléphone, texte et détails flous.": "Reduced definition: fine on a phone, text and fine detail look soft.", "Le calcul est lent sur téléphone : garde l’app ouverte et l’écran allumé.": "Processing is slow on a phone: keep the app open and the screen on.", "Glisse tes fichiers ici": "Drop your files here", "ou": "or", "Parcourir": "Browse", "Supprimer les métadonnées": "Remove metadata", "GPS, date, appareil, logiciel…": "GPS, date, device, software…", "Compresser / Nettoyer": "Compress / Clean", "Aide": "Help", "Retirer": "Remove", "Déplacer": "Move", "Mode nuit": "Night mode", "Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.": "Original format: JPEG, PNG, WebP and GIF are kept. HEIC, BMP and AVIF come out as JPEG.", "GIF : animation conservée, la qualité règle le nombre de couleurs.": "GIF: animation is kept; quality sets the number of colors.", "Un GIF converti en JPEG, PNG ou WebP perd son animation.": "A GIF converted to JPEG, PNG or WebP loses its animation.", "Garder les métadonnées : JPEG vers JPEG seulement.": "Keeping metadata: JPEG to JPEG only.", "Certains iPhone refusent le WebP.": "Some iPhones refuse WebP.", "Le poids sous le bouton est une estimation fiable.": "The size under the button is a reliable estimate.", "Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.": "Only embedded JPEG images are recompressed. Text and vectors are unchanged.", "Un PDF sans image ne rétrécit pas.": "A PDF without images will not shrink.", "Fusion : glisse les fichiers pour changer l’ordre.": "Merge: drag files to change the order.", "PDF protégés par mot de passe : non pris en charge.": "Password-protected PDFs are not supported.", "Le poids sous le bouton est calculé en simulant le traitement.": "The size under the button is computed by simulating the processing.", "Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.": "Original format: MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. A video or a rare format becomes an MP3.", "Format et débit originaux : copie sans recompression, rapide et sans perte.": "Original format and bitrate: copied without recompression, fast and lossless.", "FLAC, WAV, AIFF : sans perte, débit ignoré.": "FLAC, WAV, AIFF: lossless, bitrate ignored.", "OGG et OPUS : peu lus par défaut sur iPhone.": "OGG and OPUS: not played by default on iPhone.", "Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.": "First launch: a 32 MB engine is loaded, then it works offline.", "Le poids sous le bouton est fiable (durée × débit).": "The size under the button is reliable (duration × bitrate).", "Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.": "Original format: MP4, MOV, M4V, MKV, WebM are kept. AVI, WMV, FLV come out as MP4.", "Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.": "Original quality and resolution: copied without recompression if the output format is compatible. Otherwise recompressed in high quality.", "H.265 : environ 30 % plus léger, très lent. À faire sur PC.": "H.265: about 30% lighter, very slow. Best done on a PC.", "WebM (VP8) : calcul lent.": "WebM (VP8): slow to process.", "GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.": "GIF: 12 frames/s, no sound, very heavy. A few seconds at 480p.", "Fichiers de plus de 500 Mo : risque de plantage sur iPhone.": "Files over 500 MB: risk of crashing on iPhone.", "Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.": "The size under the button is approximate (±40%), less reliable for H.265, WebM, AVI and GIF.", "plus léger": "lighter", "plus lourd": "heavier", "restantes": "left", "Génération en cours…": "Processing…", "Cela peut prendre plusieurs minutes.": "This may take several minutes.", "Chargement du moteur (32 Mo)…": "Loading the engine (32 MB)…", "Une seule fois, puis disponible hors-ligne.": "One time only, then available offline.", "Fichier": "File", "Estimation…": "Estimating…", "Aucun changement avec ces options": "No change with these options", "Estimation indisponible": "Estimate unavailable", "estimation": "estimate", "Enregistrer": "Save", "Télécharger": "Download", "fusion": "merged", "pages hors limites": "pages out of range", "utilisé (format demandé non supporté ici)": "used (requested format not supported here)", "animation perdue (première image seulement)": "animation lost (first frame only)", "métadonnées conservées uniquement pour JPEG → JPEG (supprimées ici)": "metadata is only kept for JPEG → JPEG (removed here)", "lecture impossible": "cannot read file", "conversion GIF échouée": "GIF conversion failed", "encodage impossible": "encoding failed", "plage de pages invalide": "invalid page range", "Rien à faire": "Nothing to do", "active le nettoyage ou une compression": "enable cleaning or compression", "Erreur": "Error", "PDF illisible ou chiffré": "unreadable or encrypted PDF", "fichiers du moteur manquants": "engine files missing", "aucun changement demandé": "no change requested", "conversion échouée": "conversion failed", "conversion impossible": "conversion not possible", "HEIC : lu directement par Safari. Sur Windows, un décodeur intégré prend le relais (premier usage plus lent).": "HEIC: read directly by Safari. On Windows, a built-in decoder takes over (slower on first use).", "Taille cible : la qualité, puis la taille, s’ajustent seules pour viser ce poids par fichier.": "Target size: quality, then dimensions, adjust automatically to reach this size per file.", "Rotation, recadrage et dimensions exactes ne s’appliquent pas à un GIF conservé en GIF.": "Rotation, cropping and exact dimensions do not apply to a GIF kept as GIF.", "Le bouton « i » d’un fichier affiche ses métadonnées.": "The “i” button on a file shows its metadata.", "Plusieurs résultats : « Tout enregistrer » (ZIP sur PC, partage groupé sur iPhone).": "Several results: “Save all” (ZIP on PC, grouped share on iPhone).", "Taille cible par fichier (Mo)": "Target size per file (MB)", "Facultatif. Remplace le réglage de qualité.": "Optional. Replaces the quality setting.", "Rotation, recadrage, dimensions": "Rotation, cropping, dimensions", "90° vers la droite": "90° clockwise", "90° vers la gauche": "90° counterclockwise", "Recadrage centré": "Centered crop", "Aucun": "None", "1:1 (carré)": "1:1 (square)", "Dimensions exactes (px)": "Exact dimensions (px)", "Ajuster": "Fit", "Remplir": "Fill", "Étirer": "Stretch", "Tient dans la zone, sans déformation.": "Fits inside the box, without distortion.", "Remplit la taille exacte, le surplus est recadré au centre.": "Fills the exact size; the excess is cropped from the center.", "Déforme l’image pour atteindre la taille exacte.": "Distorts the image to reach the exact size.", "Annuler": "Cancel", "Taille cible : compresse par paliers jusqu’au poids visé, si c’est possible.": "Target size: compresses in steps until the target size is reached, if possible.", "Gérer les pages : ◀ ▶ déplacent, ↻ pivote, la corbeille supprime.": "Manage pages: ◀ ▶ move, ↻ rotates, the bin deletes.", "Filigrane : lettres, chiffres et accents seulement.": "Watermark: letters, digits and accents only.", "Signature : dessinée puis ajoutée comme image, sans valeur de signature certifiée.": "Signature: drawn then added as an image, not a certified signature.", "Gérer les pages": "Manage pages", "Filigrane et numéros": "Watermark and page numbers", "Signer": "Sign", "Filigrane (texte)": "Watermark (text)", "En diagonale": "Diagonal", "Couleur": "Color", "Gris": "Gray", "Rouge": "Red", "Bleu": "Blue", "Opacité": "Opacity", "Discrète": "Subtle", "Numéros de page": "Page numbers", "En bas au centre": "Bottom center", "En bas à droite": "Bottom right", "En bas à gauche": "Bottom left", "Ta signature": "Your signature", "Effacer": "Clear", "Dernière": "Last", "Première": "First", "Toutes": "All", "Numéro…": "Number…", "N° de page": "Page no.", "Bas à droite": "Bottom right", "Bas à gauche": "Bottom left", "Bas au centre": "Bottom center", "Au centre": "Center", "Taille": "Size", "Petite": "Small", "Grande": "Large", "Signature dessinée : elle n’a pas la valeur d’une signature électronique certifiée.": "Drawn signature: it is not a certified electronic signature.", "Facultatif. Remplace le niveau de compression.": "Optional. Replaces the compression level.", "Taille cible : le débit est calculé pour viser ce poids (ignoré pour FLAC, WAV, AIFF).": "Target size: the bitrate is calculated to reach this size (ignored for FLAC, WAV, AIFF).", "Couper : sans recompression, la coupe se cale sur le point le plus proche.": "Trim: without recompression, the cut snaps to the nearest cut point.", "Facultatif. Remplace le réglage de débit.": "Optional. Replaces the bitrate setting.", "Couper (début et fin)": "Trim (start and end)", "Début": "Start", "Fin": "End", "Format 1:30 ou 90 (secondes). Laisse vide pour garder tout.": "Format 1:30 or 90 (seconds). Leave empty to keep everything.", "Taille cible : le débit vidéo est calculé pour viser ce poids, avec une précision d’environ 10 %. La résolution baisse si besoin.": "Target size: the video bitrate is calculated to reach this size, with about 10% accuracy. Resolution drops if needed.", "Couper : sans recompression, la coupe se cale sur l’image clé la plus proche.": "Trim: without recompression, the cut snaps to the nearest keyframe.", "Facultatif. Remplace la qualité (la résolution baisse si besoin).": "Optional. Replaces quality (resolution drops if needed).", "Images et PDF scannés. Tout reste sur ton appareil.": "Scanned images and PDFs. Everything stays on your device.", "Premier usage : moteur et langues (environ 8 Mo) à charger, puis fonctionne hors-ligne.": "First use: engine and languages (about 8 MB) are loaded, then it works offline.", "PDF recherchable : le scan garde son apparence, le texte devient sélectionnable.": "Searchable PDF: the scan keeps its look, the text becomes selectable.", "Le résultat dépend de la netteté et de l’éclairage de la photo.": "The result depends on the sharpness and lighting of the photo.", "Langue du texte": "Text language", "Français + Anglais": "French + English", "Français": "French", "Anglais": "English", "Sortie": "Output", "Texte (.txt)": "Text (.txt)", "PDF recherchable": "Searchable PDF", "Texte brut à copier ou enregistrer.": "Plain text to copy or save.", "Photo nette, bien éclairée et droite : meilleur résultat.": "Sharp, well-lit, straight photo: best result.", "Extraire le texte": "Extract text", "Le scan garde son apparence, le texte devient sélectionnable et cherchable.": "The scan keeps its look; the text becomes selectable and searchable.", "Largeur": "Width", "Hauteur": "Height", "Extraire": "Extract", "Appliquer": "Apply", "Ajouter": "Add", "Un seul PDF : réorganise, pivote ou supprime des pages.": "A single PDF: reorder, rotate or delete pages.", "Ajoute un filigrane et/ou des numéros de page.": "Adds a watermark and/or page numbers.", "Dessine ta signature et place-la sur le PDF.": "Draw your signature and place it on the PDF.", "ex : CONFIDENTIEL": "e.g. CONFIDENTIAL", "fin": "end", "ex : 2": "e.g. 2", "ex : 5": "e.g. 5", "ex : 25": "e.g. 25", "Métadonnées": "Metadata", "Lecture…": "Reading…", "Fichier volumineux": "Large file", "Tout enregistrer": "Save all", "Annulé.": "Cancelled.", "Lecture des pages…": "Reading pages…", "seul le premier fichier est utilisé": "only the first file is used", "Réinitialiser": "Reset", "Chargement du moteur OCR…": "Loading the OCR engine…", "caractères": "characters", "Copier": "Copy", "Copié": "Copied", "Aucun texte détecté.": "No text detected.", "présent": "present", "Format non analysé.": "Format not analyzed.", "Aucune métadonnée trouvée.": "No metadata found.", "Aucune donnée sensible": "No sensitive data", "dimensions trop grandes": "dimensions too large", "caractères non pris en charge (lettres, chiffres, accents)": "unsupported characters (letters, digits, accents)", "annulé": "cancelled", "rien à ajouter": "nothing to add", "dessine d’abord ta signature": "draw your signature first", "aucune page": "no pages", "temps invalide (ex : 1:30)": "invalid time (e.g. 1:30)", "la fin doit être après le début": "the end must be after the start", "fichier trop volumineux pour l’inspection": "file too large to inspect", "un autre traitement est en cours": "another job is already running", "risque de plantage sur iPhone. Garde l’écran allumé.": "risk of crashing on iPhone. Keep the screen on.", "le traitement peut être très long.": "processing may take very long.", "Appareil": "Device", "Logiciel": "Software", "Auteur": "Author", "Date de prise de vue": "Date taken", "Objectif": "Lens", "N° de série": "Serial no.", "Position GPS": "GPS position", "Titre": "Title", "Sujet": "Subject", "Mots-clés": "Keywords", "Créateur": "Creator", "Producteur": "Producer", "Création": "Created", "Modification": "Modified", "Taille cible par fichier": "Target size per file", "Ko": "KB", "Mo": "MB", "ex : 500": "e.g. 500", "ex : 2000": "e.g. 2000", "ex : 3000": "e.g. 3000", "ex : 20000": "e.g. 20000", "Durée conservée :": "Kept length:", "Couper : le curseur et les champs suivent le premier fichier de la liste.": "Trim: the slider and fields follow the first file in the list.", "Fichiers de plus de 300 Mo : risque de plantage sur iPhone, traitement très long sur PC.": "Files over 300 MB: risk of crashing on iPhone, very long processing on PC.", "Artiste": "Artist", "Compositeur": "Composer", "Commentaire": "Comment", "Fabricant": "Manufacturer", "Modèle": "Model", "Date de création": "Creation date", "Durée": "Duration", "Résolution": "Resolution", "Encodé par": "Encoded by", "Analyser en détail (charge le moteur)": "Analyze in detail (loads the engine)", "Fichier à couper": "File to trim", "Appliquer à tous": "Apply to all", "Couper : choisis le fichier à couper ; chaque fichier garde sa propre coupe.": "Trim: pick the file to trim; each file keeps its own cut.", "le début dépasse la durée du fichier": "the start is beyond the file length", "Traitement": "Processing", "Nettoyer seulement (sans recompresser)": "Clean only (no recompression)", "Compresser / convertir": "Compress / convert", "Nettoyer": "Clean", "Retire les métadonnées sans toucher à l’image : aucune perte de qualité (JPEG, PNG, WebP).": "Removes metadata without touching the image: no quality loss (JPEG, PNG, WebP).", "Choisis le format, la qualité et la taille.": "Choose the format, quality and size.", "Retire les métadonnées sans toucher au son : copie sans recompression.": "Removes metadata without touching the sound: copied without recompression.", "Retire les métadonnées sans toucher à la vidéo : copie sans recompression.": "Removes metadata without touching the video: copied without recompression.", "GIF conservé en GIF : rotation, recadrage, dimensions exactes et taille cible ignorés pour ces fichiers.": "GIF kept as GIF: rotation, cropping, exact dimensions and target size are ignored for these files.", "Aucune (sans recompresser)": "None (no recompression)", "PNG est sans perte : la qualité n’a aucun effet.": "PNG is lossless: quality has no effect.", "Remplacée par la taille cible.": "Replaced by the target size.", "Remplacé par la taille cible.": "Replaced by the target size.", "Remplacée par les dimensions exactes.": "Replaced by the exact dimensions.", "Actif seulement si la largeur et la hauteur sont renseignées.": "Only active when both width and height are filled in.", "Format sans perte : le débit est ignoré.": "Lossless format: the bitrate is ignored.", "Format sans perte : la taille cible est ignorée.": "Lossless format: the target size is ignored.", "GIF : la qualité est ignorée.": "GIF: quality is ignored.", "Remplacée par la taille cible. La résolution baisse si besoin.": "Replaced by the target size. Resolution drops if needed.", "GIF : la taille cible est ignorée.": "GIF: the target size is ignored.", "Qualité originale : la résolution reste inchangée.": "Original quality: the resolution stays unchanged.", "Ce format impose une recompression : « Originale » indisponible.": "This format requires recompression: “Original” is unavailable.", "Ce format ne peut pas être nettoyé sans recompression. Passe en « Compresser / convertir ».": "This format cannot be cleaned without recompression. Switch to “Compress / convert”.", "format non pris en charge sans recompression (JPEG, PNG, WebP)": "format not supported without recompression (JPEG, PNG, WebP)", "Non pris en charge :": "Not supported:", "Nettoyer seulement : retire les métadonnées sans recompresser (JPEG, PNG, WebP). Les autres réglages sont grisés.": "Clean only: removes metadata without recompressing (JPEG, PNG, WebP). Other settings are greyed out.", "Nettoyer seulement : copie sans recompression, métadonnées retirées, aucune perte.": "Clean only: copied without recompression, metadata removed, no loss."};
 const t=s=>L==='en'&&EN[s]||s;
 const pc=n=>n+(L==='en'?'%':' %');
 const IC={
@@ -322,13 +355,14 @@ const IC={
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
  rot:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
+ cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
  left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>'};
 const svg=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
 const HELP={
- img:['Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.','HEIC : lu directement par Safari. Sur Windows, un décodeur intégré prend le relais (premier usage plus lent).','Taille cible : la qualité, puis la taille, s’ajustent seules pour viser ce poids par fichier.','Rotation, recadrage et dimensions exactes ne s’appliquent pas à un GIF conservé en GIF.','GIF : animation conservée, la qualité règle le nombre de couleurs.','Un GIF converti en JPEG, PNG ou WebP perd son animation.','Garder les métadonnées : JPEG vers JPEG seulement.','Le bouton « i » d’un fichier affiche ses métadonnées.','Plusieurs résultats : « Tout enregistrer » (ZIP sur PC, partage groupé sur iPhone).','Le poids sous le bouton est une estimation fiable.'],
+ img:['Format original : JPEG, PNG, WebP et GIF conservés. HEIC, BMP, AVIF sortent en JPEG.','HEIC : lu directement par Safari. Sur Windows, un décodeur intégré prend le relais (premier usage plus lent).','Taille cible : la qualité, puis la taille, s’ajustent seules pour viser ce poids par fichier.','Rotation, recadrage et dimensions exactes ne s’appliquent pas à un GIF conservé en GIF.','GIF : animation conservée, la qualité règle le nombre de couleurs.','Un GIF converti en JPEG, PNG ou WebP perd son animation.','Nettoyer seulement : retire les métadonnées sans recompresser (JPEG, PNG, WebP). Les autres réglages sont grisés.','Garder les métadonnées : JPEG vers JPEG seulement.','Le bouton « i » d’un fichier affiche ses métadonnées.','Plusieurs résultats : « Tout enregistrer » (ZIP sur PC, partage groupé sur iPhone).','Le poids sous le bouton est une estimation fiable.'],
  pdf:['Seules les images JPEG intégrées sont recompressées. Texte et vecteurs inchangés.','Un PDF sans image ne rétrécit pas.','Taille cible : compresse par paliers jusqu’au poids visé, si c’est possible.','Gérer les pages : ◀ ▶ déplacent, ↻ pivote, la corbeille supprime.','Filigrane : lettres, chiffres et accents seulement.','Signature : dessinée puis ajoutée comme image, sans valeur de signature certifiée.','Fusion : glisse les fichiers pour changer l’ordre.','PDF protégés par mot de passe : non pris en charge.','Le poids sous le bouton est calculé en simulant le traitement.'],
- aud:['Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.','Format et débit originaux : copie sans recompression, rapide et sans perte.','Taille cible : le débit est calculé pour viser ce poids (ignoré pour FLAC, WAV, AIFF).','Couper : sans recompression, la coupe se cale sur le point le plus proche.','Couper : le curseur et les champs suivent le premier fichier de la liste.','FLAC, WAV, AIFF : sans perte, débit ignoré.','OGG et OPUS : peu lus par défaut sur iPhone.','Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.','Le poids sous le bouton est fiable (durée × débit).'],
- vid:['Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.','Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.','Taille cible : le débit vidéo est calculé pour viser ce poids, avec une précision d’environ 10 %. La résolution baisse si besoin.','Couper : sans recompression, la coupe se cale sur l’image clé la plus proche.','Couper : le curseur et les champs suivent le premier fichier de la liste.','H.265 : environ 30 % plus léger, très lent. À faire sur PC.','WebM (VP8) : calcul lent.','GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.','Fichiers de plus de 300 Mo : risque de plantage sur iPhone, traitement très long sur PC.','Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.'],
+ aud:['Format original : MP3, M4A, AAC, WAV, AIFF, FLAC, OGG, OPUS. Une vidéo ou un format rare devient un MP3.','Nettoyer seulement : copie sans recompression, métadonnées retirées, aucune perte.','Format et débit originaux : copie sans recompression, rapide et sans perte.','Taille cible : le débit est calculé pour viser ce poids (ignoré pour FLAC, WAV, AIFF).','Couper : sans recompression, la coupe se cale sur le point le plus proche.','Couper : choisis le fichier à couper ; chaque fichier garde sa propre coupe.','FLAC, WAV, AIFF : sans perte, débit ignoré.','OGG et OPUS : peu lus par défaut sur iPhone.','Premier lancement : moteur de 32 Mo à charger, puis fonctionne hors-ligne.','Le poids sous le bouton est fiable (durée × débit).'],
+ vid:['Format original : MP4, MOV, M4V, MKV, WebM conservés. AVI, WMV, FLV sortent en MP4.','Nettoyer seulement : copie sans recompression, métadonnées retirées, aucune perte.','Qualité et résolution originales : copie sans recompression, si le format de sortie est compatible. Sinon recompression en haute qualité.','Taille cible : le débit vidéo est calculé pour viser ce poids, avec une précision d’environ 10 %. La résolution baisse si besoin.','Couper : sans recompression, la coupe se cale sur l’image clé la plus proche.','Couper : choisis le fichier à couper ; chaque fichier garde sa propre coupe.','H.265 : environ 30 % plus léger, très lent. À faire sur PC.','WebM (VP8) : calcul lent.','GIF : 12 images/s, sans son, très lourd. Quelques secondes en 480p.','Fichiers de plus de 300 Mo : risque de plantage sur iPhone, traitement très long sur PC.','Le poids sous le bouton est approximatif (±40 %), moins fiable pour H.265, WebM, AVI et GIF.'],
  ocr:['Images et PDF scannés. Tout reste sur ton appareil.','Premier usage : moteur et langues (environ 8 Mo) à charger, puis fonctionne hors-ligne.','PDF recherchable : le scan garde son apparence, le texte devient sélectionnable.','Le résultat dépend de la netteté et de l’éclairage de la photo.']};
 const NAMES={img:'Images',pdf:'PDF',aud:'Audio',vid:'Vidéo',ocr:'OCR'};
 const F={img:[],pdf:[],aud:[],vid:[],ocr:[]},RES={img:[],pdf:[],aud:[],vid:[],ocr:[]},ABORT={};
@@ -368,15 +402,16 @@ $('#theme').onclick=()=>{
 };
 mq.addEventListener('change',sync);sync();
 $('.tabs').innerHTML=Object.keys(NAMES).map((k,i)=>'<button'+(i?'':' class="on"')+' data-t="'+k+'">'+svg(k)+'<span>'+NAMES[k]+'</span></button>').join('');
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
-});
+function showTab(id){
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===id));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 document.querySelectorAll('section').forEach(s=>{
   const id=s.id,opts=s.innerHTML,d=s.dataset;
-  s.innerHTML='<div class="card"><button class="q" type="button" aria-label="Aide">?</button><div class="help" hidden><ul>'+HELP[id].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><label class="drop">'+svg('up')+'<b>Glisse tes fichiers ici</b><span>ou <u>Parcourir</u></span><input type="file" multiple hidden accept="'+d.accept+'"></label><ul class="fl"></ul><p class="warn" hidden></p>'+opts+
+  s.innerHTML='<div class="card"><button class="q" type="button" aria-label="Aide">?</button><div class="help" hidden><ul>'+HELP[id].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><label class="drop">'+svg('up')+'<b>Glisse tes fichiers ici</b><span>ou <u>Parcourir</u></span><input type="file" multiple hidden accept="'+d.accept+'"></label><ul class="fl"></ul><p class="warn" hidden></p><p class="info" hidden></p>'+opts+
   ('nometa' in d?'':'<label class="sw"><input type="checkbox" class="meta" checked><span><b>Supprimer les métadonnées</b><small>GPS, date, appareil, logiciel…</small></span></label>')+
-  '<button class="go">'+(d.btn||'Compresser / Nettoyer')+'</button>'+
+  '<button class="go" disabled>'+(d.btn||'Compresser / Nettoyer')+'</button>'+
   ('noest' in d?'':'<div class="est" hidden><svg class="ring" viewBox="0 0 36 36"><circle class="rb" cx="18" cy="18" r="15"/><circle class="rf" cx="18" cy="18" r="15" transform="rotate(-90 18 18)" stroke-dasharray="0 94.25"/></svg><div><b class="et"></b><small class="es"></small></div></div>')+
   '<div class="busy" hidden><p class="bl"></p><div class="sp"><span class="spin"></span><b class="bt"></b></div><div class="bar"><i></i></div><small class="bs"></small><button type="button" class="cx">Annuler</button></div><div class="res-box"></div></div>';
   $('.q',s).onclick=e=>{e.stopPropagation();const h=$('.help',s);const o=h.hidden;document.querySelectorAll('.help').forEach(x=>x.hidden=true);h.hidden=!o};
@@ -386,7 +421,7 @@ document.querySelectorAll('section').forEach(s=>{
   ['dragenter','dragover'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('over')}));
   ['dragleave','drop'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.remove('over')}));
   dz.addEventListener('drop',ev=>add(id,ev.dataTransfer.files));
-  s.addEventListener('change',()=>schedule(id));s.addEventListener('input',()=>schedule(id));
+  s.addEventListener('change',e=>{onOpt(id,e);schedule(id)});s.addEventListener('input',e=>{onOpt(id,e);schedule(id)});
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.help'))document.querySelectorAll('.help').forEach(h=>h.hidden=true)});
 const updHint=sel=>{const p=sel.nextElementSibling;p.textContent=sel.selectedOptions[0].dataset.h||'';p.style.animation='none';p.offsetWidth;p.style.animation=''};
@@ -403,13 +438,37 @@ $('#pact').addEventListener('change',()=>{
 $('#spg').addEventListener('change',()=>$('#spnw').hidden=$('#spg').value!=='n');
 
 /* ---------- liste de fichiers ---------- */
-function add(id,list){F[id].push(...list);draw(id);if(id==='pdf'&&$('#pact').value==='edit')pgLoad()}
+const IMG_X=/^(jpe?g|png|webp|gif|heic|heif|bmp|avif|tiff?)$/,VID_X=/^(mp4|mov|m4v|webm|mkv|avi|wmv|flv|3gp|mpe?g)$/,AUD_X=/^(mp3|m4a|aac|wav|flac|ogg|opus|aiff?|wma)$/;
+const kindOf=f=>isPdf(f)?'pdf':(f.type.startsWith('image/')||IMG_X.test(ext(f.name)))?'img':(f.type.startsWith('video/')||VID_X.test(ext(f.name)))?'vid':(f.type.startsWith('audio/')||AUD_X.test(ext(f.name)))?'aud':null;
+const accepts=(id,k)=>id==='ocr'?(k==='img'||k==='pdf'):id==='aud'?(k==='aud'||k==='vid'):id===k;
+const NT={};
+function note(id,msg){
+  const e=$('.info',S(id));e.textContent=msg;e.hidden=!msg;clearTimeout(NT[id]);
+  if(msg)NT[id]=setTimeout(()=>{e.hidden=true},8000);
+}
+function add(id,list){
+  const moved={},bad=[];let kept=0;
+  for(const f of list){
+    const k=kindOf(f);
+    if(!k)bad.push(f.name);
+    else if(accepts(id,k)){F[id].push(f);kept++}
+    else(moved[k]=moved[k]||[]).push(f);
+  }
+  const ks=Object.keys(moved).sort((a,b)=>moved[b].length-moved[a].length);
+  for(const k of ks){F[k].push(...moved[k]);draw(k);if(k==='pdf'&&$('#pact').value==='edit')pgLoad()}
+  if(kept){draw(id);if(id==='pdf'&&$('#pact').value==='edit')pgLoad()}
+  const go=kept||!ks.length?id:ks[0];
+  if(go!==id)showTab(go);
+  const msg=ks.map(k=>{const n=moved[k].length;return L==='en'?n+' file'+(n>1?'s':'')+' sent to the '+t(NAMES[k])+' tab':n+' fichier'+(n>1?'s':'')+' '+(n>1?'envoyés':'envoyé')+' vers l’onglet '+NAMES[k]});
+  if(bad.length)msg.push(t('Non pris en charge :')+' '+bad.join(', '));
+  if(msg.length)note(go,msg.join(' · '));
+}
 function draw(id,keep){
   const ul=$('.fl',S(id)),mg=id==='pdf'&&$('#pact').value==='merge',srt=mg&&F[id].length>1;
   ul.innerHTML='';ul.classList.toggle('num',mg);
   F[id].forEach((f,i)=>{
     const li=document.createElement('li');li.dataset.i=i;
-    li.innerHTML=svg(id)+'<span></span><small></small><button class="inf" aria-label="'+t('Métadonnées')+'">'+svg('info')+'</button>'+(srt?'<button class="grip" aria-label="'+t('Déplacer')+'">'+svg('grip')+'</button>':'')+'<button class="rm" aria-label="'+t('Retirer')+'">'+svg('x')+'</button>';
+    li.innerHTML=svg(id)+'<span></span><small></small>'+(id==='aud'||id==='vid'?'<small class="tg"></small>':'')+'<button class="inf" aria-label="'+t('Métadonnées')+'">'+svg('info')+'</button>'+(srt?'<button class="grip" aria-label="'+t('Déplacer')+'">'+svg('grip')+'</button>':'')+'<button class="rm" aria-label="'+t('Retirer')+'">'+svg('x')+'</button>';
     $('span',li).textContent=f.name;$('small',li).textContent=fmt(f.size);
     $('.rm',li).onclick=()=>{F[id].splice(i,1);draw(id);if(id==='pdf'&&$('#pact').value==='edit')pgLoad()};
     const open=OPEN.get(f)!==false,ib=$('.inf',li);ib.classList.toggle('on',open);
@@ -421,7 +480,10 @@ function draw(id,keep){
   const w=$('.warn',S(id)),big=F[id].filter(f=>f.size>LIM[id]);
   w.hidden=!big.length;
   if(big.length)w.textContent=t('Fichier volumineux')+' ('+fmt(Math.max(...big.map(f=>f.size)))+') : '+t(ios?'risque de plantage sur iPhone. Garde l’écran allumé.':'le traitement peut être très long.');
+  if(id==='aud'||id==='vid')refreshTags(id);
   if(SYNC[id])SYNC[id]();
+  if(RUN!==id)$('.go',S(id)).disabled=!F[id].length;
+  applyRules(id);
   if(!keep)schedule(id);
 }
 function drag(e,id,ul,li){
@@ -527,7 +589,7 @@ async function job(id,fn){
   let lock;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
   try{await fn(b,files)}catch(e){if(!ABORT[id])fail(b,'Erreur',e.message||'conversion impossible')}
   if(ABORT[id]){const p=document.createElement('p');p.className='note';p.textContent=t('Annulé.');b.appendChild(p)}
-  busy(id,null);btn.disabled=false;RUN=null;lock&&lock.release();
+  busy(id,null);btn.disabled=!F[id].length;RUN=null;lock&&lock.release();
   if(RES[id].length>1)bulk(id,b);
 }
 
@@ -656,6 +718,12 @@ async function encImg(f,o){
   return{blob,w:Math.round(ow*k),h:Math.round(oh*k),want,kept};
 }
 EST.img=async(fs,c)=>{
+  if($('#imd').value==='clean'){
+    let a=0,b=0;
+    for(const f of fs.slice(0,3)){try{const bl=await cleanImg(f);a+=f.size;b+=bl.size}catch(e){}}
+    if(!a)return null;
+    const tot=fs.reduce((s,f)=>s+f.size,0);return{i:tot,o:tot*b/a};
+  }
   const o=imgO(c),G=f=>o.fmt==='orig'&&isGif(f);
   let a=0,b=0,gi=0,go=0;
   for(const f of fs.filter(G)){
@@ -669,11 +737,12 @@ EST.img=async(fs,c)=>{
   return{i:gi+rt,o:go+(a?rt*b/a:0)};
 };
 $('.go',S('img')).onclick=()=>job('img',async(b,files)=>{
-  const c=cl('img'),sfx=c?'_clean':'_opt';
+  const c=cl('img'),sfx=c?'_clean':'_opt',clean=$('#imd').value==='clean';
   for(const [k,f] of files.entries()){
     if(ABORT.img)break;
     busy('img',{label:t('Image')+' '+(k+1)+'/'+files.length+' : '+f.name,p:files.length>1?k/files.length:undefined});await tick();
     try{
+      if(clean){row(b,base(f.name)+'_clean.'+(ext(f.name)||'jpg'),f.size,await cleanImg(f));continue}
       const o=imgO(c),r=await(o.fmt==='orig'&&isGif(f)?encGif(f,o):encImg(f,o)),ext2=extOf[r.blob.type]||'jpg';
       row(b,base(f.name)+sfx+'.'+ext2,f.size,r.blob);
       if(r.blob.type!==r.want)fail(b,f.name,ext2.toUpperCase()+' '+t('utilisé (format demandé non supporté ici)'));
@@ -682,6 +751,68 @@ $('.go',S('img')).onclick=()=>job('img',async(b,files)=>{
     }catch(e){if(ABORT.img)break;fail(b,f.name,e.message||'lecture impossible')}
   }
 });
+
+/* ---------- Images : nettoyage sans recompression ---------- */
+function exifOrient(seg){
+  try{
+    const dv=new DataView(seg.buffer,seg.byteOffset,seg.byteLength),T=10,le=dv.getUint16(T)===0x4949,i0=T+dv.getUint32(T+4,le),n=dv.getUint16(i0,le);
+    for(let k=0;k<n;k++){const e=i0+2+k*12;if(dv.getUint16(e,le)===0x112)return dv.getUint16(e+8,le)}
+  }catch(e){}
+  return 1;
+}
+function minExif(o){
+  return new Uint8Array([0xFF,0xE1,0,34,0x45,0x78,0x69,0x66,0,0,0x4D,0x4D,0,0x2A,0,0,0,8,0,1,0x01,0x12,0,3,0,0,0,1,0,o,0,0,0,0,0,0]);
+}
+function stripJpeg(u){
+  const out=[u.subarray(0,2)];let o=2,orient=1;
+  while(o+4<=u.length){
+    if(u[o]!==0xFF)break;
+    const m=u[o+1];
+    if(m===0xFF){o++;continue}
+    const l=(u[o+2]<<8)|u[o+3];
+    if(m===0xDA){
+      let e=o+2+l;while(e+1<u.length&&!(u[e]===0xFF&&u[e+1]===0xD9))e++;
+      out.push(u.subarray(o,Math.min(u.length,e+2)));
+      if(orient>1)out.splice(1,0,minExif(orient));
+      return out;
+    }
+    const icc=m===0xE2&&String.fromCharCode(...u.subarray(o+4,o+15))==='ICC_PROFILE';
+    if(m===0xE1&&u[o+4]===0x45&&u[o+5]===0x78)orient=exifOrient(u.subarray(o,o+2+l));
+    if(!((m>=0xE1&&m<=0xED&&!icc)||m===0xEF||m===0xFE))out.push(u.subarray(o,o+2+l));
+    o+=2+l;
+  }
+  throw new Error('format non pris en charge sans recompression (JPEG, PNG, WebP)');
+}
+function stripPng(u){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),out=[u.subarray(0,8)];let o=8;
+  while(o+12<=u.length){
+    const l=dv.getUint32(o),ty=String.fromCharCode(u[o+4],u[o+5],u[o+6],u[o+7]),e=o+12+l;
+    if(!/^(tEXt|zTXt|iTXt|eXIf|tIME|iDOT)$/.test(ty))out.push(u.subarray(o,e));
+    o=e;if(ty==='IEND')break;
+  }
+  return out;
+}
+function stripWebp(u){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),out=[];let o=12,size=4;
+  while(o+8<=u.length){
+    const ty=String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]),l=dv.getUint32(o+4,true),tot=8+l+(l&1);
+    if(ty!=='EXIF'&&ty!=='XMP '){
+      const ch=u.slice(o,Math.min(u.length,o+tot));
+      if(ty==='VP8X')ch[8]&=~0x0C;
+      out.push(ch);size+=ch.length;
+    }
+    o+=tot;
+  }
+  const hd=u.slice(0,12);new DataView(hd.buffer).setUint32(4,size,true);
+  return[hd,...out];
+}
+async function cleanImg(f){
+  const u=new Uint8Array(await f.arrayBuffer());
+  const k=u[0]===0xFF&&u[1]===0xD8?'jpg':(u[0]===0x89&&u[1]===0x50)?'png':(u[0]===0x52&&u[1]===0x49&&u[8]===0x57&&u[9]===0x45)?'webp':null;
+  if(!k)throw new Error('format non pris en charge sans recompression (JPEG, PNG, WebP)');
+  const parts=k==='jpg'?stripJpeg(u):k==='png'?stripPng(u):stripWebp(u);
+  return new Blob(parts,{type:{jpg:'image/jpeg',png:'image/png',webp:'image/webp'}[k]});
+}
 
 /* ---------- PDF ---------- */
 function scrub(d){
@@ -896,8 +1027,10 @@ async function getFF(id){
   return ff=f;
 }
 const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',aiff:'audio/aiff',avi:'video/x-msvideo',gif:'image/gif',flac:'audio/flac',ogg:'audio/ogg',opus:'audio/ogg',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',mkv:'video/x-matroska',webm:'video/webm'};
-const audO=c=>({fmt:$('#afmt').value,br:$('#abr').value,clean:c,target:tgt('atg'),ss:parseT($('#ass').value),to:parseT($('#ato').value)});
-const vidO=c=>({fmt:$('#vfmt').value,q:$('#vq').value,h:+$('#vh').value,clean:c,target:tgt('vtg'),ss:parseT($('#vss').value),to:parseT($('#vto').value)});
+const TRIM=new WeakMap(),SEL={};
+const trimOf=f=>{const v=(f&&TRIM.get(f))||{};return{ss:parseT(v.a),to:parseT(v.b)}};
+const audO=(c,f)=>$('#amd').value==='clean'?{fmt:'orig',br:'orig',clean:true,target:0,strict:true,...trimOf(f)}:{fmt:$('#afmt').value,br:$('#abr').value,clean:c,target:tgt('atg'),...trimOf(f)};
+const vidO=(c,f)=>$('#vmd').value==='clean'?{fmt:'orig',q:'orig',h:0,clean:true,target:0,strict:true,...trimOf(f)}:{fmt:$('#vfmt').value,q:$('#vq').value,h:+$('#vh').value,clean:c,target:tgt('vtg'),...trimOf(f)};
 function trimInfo(o,d){
   const s0=o.ss||0,fin=isFinite(d),e1=o.to!=null?(fin?Math.min(o.to,d):o.to):(fin?d:NaN);
   const dEff=isFinite(e1)?Math.max(.1,e1-s0):NaN;
@@ -911,6 +1044,7 @@ function planAud(f,d,o){
   const lossless=['wav','aiff','flac'].includes(fm);
   let br=o.br==='orig'?ob+'k':o.br;
   if(o.target&&!lossless&&isFinite(dEff))br=Math.max(32,Math.min(320,Math.floor(o.target*8/dEff/1000*.97)))+'k';
+  if(o.strict&&!(o.fmt==='orig'&&o.br==='orig'&&known&&!o.target))throw new Error('Ce format ne peut pas être nettoyé sans recompression. Passe en « Compresser / convertir ».');
   if(o.fmt==='orig'&&o.br==='orig'&&known&&!o.target)
     return(o.clean||trim)?{ext:fm,pre,args:['-vn',...(o.clean?CLEAN:[]),...dur,'-c','copy'],size:fin&&isFinite(dEff)?f.size*dEff/d:f.size}:null;
   const COD={mp3:'libmp3lame',m4a:'aac',aac:'aac',ogg:'libvorbis',opus:'libopus',flac:'flac',wav:'pcm_s16le',aiff:'pcm_s16be'};
@@ -929,6 +1063,7 @@ function planVid(f,m,o){
       size:ok&&isFinite(dEff)?dEff*12*(m.w*th0/m.h)*th0*.35:null};
   }
   const copy=o.q==='orig'&&!o.h&&!o.target&&!['h265','avi'].includes(kind)&&(cx===e0||(kind==='h264'&&ISO.includes(e0)));
+  if(o.strict&&!copy)throw new Error('Ce format ne peut pas être nettoyé sans recompression. Passe en « Compresser / convertir ».');
   if(copy)return(o.clean||trim)?{ext:cx,pre,args:[...(o.clean?CLEAN:[]),...dur,'-c','copy',...fx],size:ok&&isFinite(dEff)?f.size*dEff/d:f.size}:null;
   let vk=0,th=th0;
   if(o.target&&isFinite(dEff)){
@@ -950,12 +1085,12 @@ function planVid(f,m,o){
   if(ok&&isFinite(dEff))size=vk?o.target*.95:dEff*((m.w*th/m.h)*th*30*.11*Math.pow(2,(20-crf)/6)/8*{h264:1,h265:.7,webm:1.1,avi:1.8}[kind]+16000);
   return{ext:cx,pre,args:[...(o.clean?CLEAN:[]),...dur,'-vf',vf,...vc,'-pix_fmt','yuv420p',...fx],size};
 }
-const PLAN={aud:(f,m,c)=>planAud(f,m?m.d:NaN,audO(c)),vid:(f,m,c)=>planVid(f,m,vidO(c))};
+const PLAN={aud:(f,m,c)=>planAud(f,m?m.d:NaN,audO(c,f)),vid:(f,m,c)=>planVid(f,m,vidO(c,f))};
 for(const id of['aud','vid'])EST[id]=async(fs,c)=>{
-  const O=id==='aud'?audO(c):vidO(c);
-  if(Number.isNaN(O.ss)||Number.isNaN(O.to)||(O.ss!=null&&O.to!=null&&O.ss>=O.to))return null;
   let i=0,o=0;
   for(const f of fs){
+    const tr=trimOf(f);
+    if(Number.isNaN(tr.ss)||Number.isNaN(tr.to)||(tr.ss!=null&&tr.to!=null&&tr.ss>=tr.to))return null;
     const m=await meta(f);if(!m||!isFinite(m.d))return null;
     const p=PLAN[id](f,m,c);if(!p)return'none';if(p.size==null||!isFinite(p.size))return null;
     i+=f.size;o+=p.size;
@@ -963,15 +1098,17 @@ for(const id of['aud','vid'])EST[id]=async(fs,c)=>{
   return{i,o};
 };
 for(const id of['aud','vid'])$('.go',S(id)).onclick=()=>job(id,async(b,files)=>{
-  const c=cl(id),sfx=c?'_clean':'_opt',O=id==='aud'?audO(c):vidO(c);
-  if(Number.isNaN(O.ss)||Number.isNaN(O.to))throw new Error('temps invalide (ex : 1:30)');
-  if(O.ss!=null&&O.to!=null&&O.ss>=O.to)throw new Error('la fin doit être après le début');
+  const c=cl(id),sfx=c?'_clean':'_opt';
   for(let i=0;i<files.length;i++){
     if(ABORT[id])break;
     const file=files[i],inN='in.'+(ext(file.name)||'bin'),label=t('Fichier')+' '+(i+1)+'/'+files.length+' : '+file.name;
     let outN='';
     try{
-      const pl=PLAN[id](file,await meta(file),c);
+      const tr=trimOf(file),mm=await meta(file);
+      if(Number.isNaN(tr.ss)||Number.isNaN(tr.to))throw new Error('temps invalide (ex : 1:30)');
+      if(tr.ss!=null&&tr.to!=null&&tr.ss>=tr.to)throw new Error('la fin doit être après le début');
+      if(tr.ss!=null&&mm&&isFinite(mm.d)&&tr.ss>=mm.d)throw new Error('le début dépasse la durée du fichier');
+      const pl=PLAN[id](file,mm,c);
       if(!pl)throw new Error('aucun changement demandé');
       outN='out.'+pl.ext;
       const f=await getFF(id);
@@ -1198,16 +1335,25 @@ function paintMeta(box,R,id,f){
 }
 function inspect(id,f,box){mdOf(id,f).then(R=>{if(box.isConnected)paintMeta(box,R,id,f)})}
 
-/* ---------- curseurs de coupe ---------- */
+/* ---------- curseurs de coupe (une coupe par fichier) ---------- */
+function refreshTags(id){
+  document.querySelectorAll('#'+id+' .fl li').forEach(li=>{
+    const tg=$('.tg',li);if(!tg)return;
+    const v=TRIM.get(F[id][+li.dataset.i]);
+    tg.innerHTML=v&&(v.a||v.b)?svg('cut')+'<span>'+(v.a||'0:00')+' → '+(v.b||t('fin'))+'</span>':'';
+  });
+}
 function bindTrim(id,p){
-  const dual=$('#'+p+'dual'),r1=$('.r1',dual),r2=$('.r2',dual),a=$('#'+p+'ss'),b=$('#'+p+'to'),hi=$('.trk i',dual),lbl=$('.dl',dual.parentElement);
+  const sec=S(id),dual=$('#'+p+'dual'),r1=$('.r1',dual),r2=$('.r2',dual),a=$('#'+p+'ss'),b=$('#'+p+'to'),hi=$('.trk i',dual),lbl=$('.dl',dual.parentElement);
+  const sel=$('.tf',sec),wrap=$('.tsel',sec),all=$('.tall',sec),cur=()=>SEL[id]||F[id][0];
+  const store=()=>{const f=cur();if(f){TRIM.set(f,{a:a.value,b:b.value});refreshTags(id)}};
   const paint=()=>{
     const mx=+r1.max||1,v1=+r1.value,v2=+r2.value;
     hi.style.left=v1/mx*100+'%';hi.style.right=(100-v2/mx*100)+'%';
     r1.style.zIndex=v1>mx/2?3:2;r2.style.zIndex=v1>mx/2?2:3;
     lbl.textContent=r1.disabled?'':t('Durée conservée :')+' '+fmtT(Math.max(0,v2-v1))+' / '+fmtT(mx);
   };
-  const push=()=>{a.value=+r1.value>0?fmtT(+r1.value):'';b.value=+r2.value<+r2.max?fmtT(+r2.value):'';paint()};
+  const push=()=>{a.value=+r1.value>0?fmtT(+r1.value):'';b.value=+r2.value<+r2.max?fmtT(+r2.value):'';paint();store()};
   r1.addEventListener('input',()=>{if(+r1.value>+r2.value-.1)r1.value=+r2.value-.1;push()});
   r2.addEventListener('input',()=>{if(+r2.value<+r1.value+.1)r2.value=+r1.value+.1;push()});
   const pull=()=>{
@@ -1216,14 +1362,83 @@ function bindTrim(id,p){
     if(!Number.isNaN(e))r2.value=e==null?+r2.max:Math.min(e,+r2.max);
     paint();
   };
-  a.addEventListener('input',pull);b.addEventListener('input',pull);
-  return async()=>{
-    const f=F[id][0],m=f&&await meta(f),ok=!!m&&isFinite(m.d)&&m.d>0;
+  a.addEventListener('input',()=>{pull();store()});b.addEventListener('input',()=>{pull();store()});
+  const load=async()=>{
+    const f=cur(),v=(f&&TRIM.get(f))||{};
+    a.value=v.a||'';b.value=v.b||'';
+    const m=f&&await meta(f);if(cur()!==f)return;
+    const ok=!!m&&isFinite(m.d)&&m.d>0;
     r1.disabled=r2.disabled=!ok;
     if(ok){const mx=Math.round(m.d*10)/10;r1.max=r2.max=mx;r1.value=0;r2.value=mx;pull()}else paint();
   };
+  sel.onchange=()=>{SEL[id]=F[id][+sel.value];load()};
+  all.onclick=()=>{const v={a:a.value,b:b.value};F[id].forEach(f=>TRIM.set(f,{...v}));refreshTags(id);schedule(id)};
+  return()=>{
+    const fs=F[id];
+    if(!fs.includes(SEL[id]))SEL[id]=fs[0]||null;
+    sel.innerHTML='';
+    fs.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+f.name;if(f===SEL[id])o.selected=true;sel.appendChild(o)});
+    wrap.hidden=all.hidden=fs.length<2;
+    load();
+  };
 }
 SYNC.aud=bindTrim('aud','a');SYNC.vid=bindTrim('vid','v');
+
+/* ---------- modes, options ignorées (grisées avec explication) ---------- */
+const MODE={img:'imd',aud:'amd',vid:'vmd'},GRP={img:'iopts',aud:'aopts',vid:'vopts'};
+function lock(el,why,dis=true){
+  if(!el)return;
+  el.disabled=!!why&&dis;
+  if(/tg$/.test(el.id)){const u=$('#'+el.id+'u');if(u)u.disabled=el.disabled}
+  let a=el.closest('.unit')||el;
+  if(a.nextElementSibling&&a.nextElementSibling.classList.contains('hint'))a=a.nextElementSibling;
+  let w=a.nextElementSibling;
+  if(!(w&&w.classList.contains('why'))){if(!why)return;w=document.createElement('p');w.className='why';a.after(w)}
+  w.textContent=why?t(why):'';w.hidden=!why;
+}
+const LL=f=>/^(wav|flac|aiff?)$/.test(ext(f.name));
+const RULES={
+  img:()=>{
+    const fmt=$('#ifmt').value,dims=num('iw')||num('ih'),both=num('iw')&&num('ih'),tg=num('itg');
+    $('#igif').hidden=!(fmt==='orig'&&F.img.some(isGif));
+    return[['iq',fmt==='image/png'?'PNG est sans perte : la qualité n’a aucun effet.':tg?'Remplacée par la taille cible.':null],
+      ['imax',dims?'Remplacée par les dimensions exactes.':null],['imode',both?null:'Actif seulement si la largeur et la hauteur sont renseignées.']];
+  },
+  aud:()=>{
+    const fmt=$('#afmt').value,ll=['wav','flac','aiff'].includes(fmt)||(fmt==='orig'&&F.aud.length>0&&F.aud.every(LL)),tg=num('atg');
+    return[['abr',ll?'Format sans perte : le débit est ignoré.':tg?'Remplacé par la taille cible.':null],['atg',ll?'Format sans perte : la taille cible est ignorée.':null]];
+  },
+  vid:()=>{
+    const fmt=$('#vfmt').value,q=$('#vq').value,tg=num('vtg'),gif=fmt==='gif',rec=['h265','webm','avi','gif'].includes(fmt);
+    return[['vq',gif?'GIF : la qualité est ignorée.':tg?'Remplacée par la taille cible. La résolution baisse si besoin.':rec?'Ce format impose une recompression : « Originale » indisponible.':null,gif||!!tg],
+      ['vtg',gif?'GIF : la taille cible est ignorée.':null],['vh',q==='orig'&&!gif?'Qualité originale : la résolution reste inchangée.':null]];
+  },
+  pdf:()=>[['pcomp',num('ptg')?'Remplacée par la taille cible.':null]]
+};
+function applyRules(id){
+  const mid=MODE[id],clean=!!mid&&$('#'+mid).value==='clean';
+  if(mid){
+    const g=$('#'+GRP[id]);
+    g.querySelectorAll('select,input,button').forEach(e=>e.disabled=clean);
+    g.classList.toggle('off',clean);
+    const m=$('.meta',S(id));if(m){if(clean)m.checked=true;m.disabled=clean}
+    $('.go',S(id)).textContent=t(clean?'Nettoyer':'Compresser / Nettoyer');
+    if(clean){g.querySelectorAll('.why').forEach(w=>w.hidden=true);return}
+  }
+  if(RULES[id])for(const[eid,why,dis]of RULES[id]())lock($('#'+eid),why,dis!==false);
+}
+function onOpt(id,e){
+  if(id==='vid'){
+    const src=e&&e.target&&e.target.id,fmt=$('#vfmt').value,rec=['h265','webm','avi','gif'].includes(fmt);
+    document.querySelector('#vq option[value="orig"]').disabled=rec;
+    if(rec&&$('#vq').value==='orig')$('#vq').value='20';
+    if(src==='vq'&&$('#vq').value==='orig')$('#vh').value='0';
+    if(src==='vfmt'&&fmt==='gif'&&['0','1080','720'].includes($('#vh').value))$('#vh').value='480';
+    updHint($('#vq'));updHint($('#vh'));
+  }
+  applyRules(id);
+}
+const applyAll=()=>['img','aud','vid','pdf'].forEach(applyRules);
 
 /* ---------- langue ---------- */
 function tr(){
@@ -1241,7 +1456,7 @@ function tr(){
       el.setAttribute(a,t(el.__fr[a]));
     }
   });
-  document.querySelectorAll('select[data-hint]').forEach(updHint);qHint();updGo();
+  document.querySelectorAll('select[data-hint]').forEach(updHint);qHint();updGo();applyAll();
 }
 function setLang(l,store){
   L=l;document.documentElement.lang=l;
